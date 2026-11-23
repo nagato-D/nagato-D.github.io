@@ -2,7 +2,7 @@
 title = "Jensen Huang's Three \"Sins\": The Political Reckoning Behind an Affair Scandal"
 author = "Di Yu"
 date = 2026-11-15
-draft = false
+draft = true
 +++
 
 ## Background
