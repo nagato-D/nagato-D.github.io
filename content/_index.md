@@ -10,6 +10,7 @@ My experience includes an R&D internship in quantum AI at Baidu Inc., under the 
 
 ## news
 
+- 2026.11, I shared five lessons from writing papers on integrated lasers in [How to write a research paper well](/notes_skills/note-paper-writing/).
 - 2026.02, Our work [Resonator-enhanced Distributed Bragg Reflector Laser](https://www.nature.com/articles/s41377-026-02249-x) was accepted by **Light: Science & Applications**.
 - 2024.07, Our work [Symmetry-Based Quantum Circuit Mapping](https://journals.aps.org/prapplied/abstract/10.1103/PhysRevApplied.22.024029) was accepted by **Physical Review Applied**.
 - 2024.01, Our work [Impact of transforming interface geometry on edge states in valley photonic crystals](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.132.116901) was accepted by **Physical Review Letters**.

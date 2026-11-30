@@ -10,6 +10,7 @@ draft = false
 
 ## 最新动态
 
+- 2026.11，我在[《怎样写好一篇研究论文》](/zh-cn/notes_skills/note-paper-writing/)中分享了撰写集成激光器研究论文时的五条体会。
 - 2026.02，我们的研究 [Resonator-enhanced Distributed Bragg Reflector Laser（谐振腔增强型分布式布拉格反射激光器）](https://www.nature.com/articles/s41377-026-02249-x) 被 **Light: Science & Applications** 接收。
 - 2024.07，我们的研究 [Symmetry-Based Quantum Circuit Mapping（基于对称性的量子电路映射）](https://journals.aps.org/prapplied/abstract/10.1103/PhysRevApplied.22.024029) 被 **Physical Review Applied** 接收。
 - 2024.01，我们的研究 [Impact of Transforming Interface Geometry on Edge States in Valley Photonic Crystals（界面几何变换对谷光子晶体边缘态的影响）](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.132.116901) 被 **Physical Review Letters** 接收。

@@ -248,7 +248,8 @@ class Audit:
 
     def run(self):
         content = self.source / "content"
-        entries = [source_entry(path, content) for path in sorted(content.rglob("*.md"))]
+        page_names = {"index.md", "_index.md", "index.zh-cn.md", "_index.zh-cn.md"}
+        entries = [source_entry(path, content) for path in sorted(content.rglob("*.md")) if path.name in page_names]
         entries = [entry for entry in entries if not entry["draft"]]
         routes = set()
         for entry in entries:

@@ -308,7 +308,9 @@ module PreservedHugoContent
       legacy_root = File.expand_path(site.config.fetch("legacy_source", ".."), site.source)
       content_root = File.join(legacy_root, "content")
       return unless Dir.exist?(content_root)
-      entries = Dir.glob(File.join(content_root, "**", "*.md")).sort.map { |path| read_entry(path, content_root) }
+      # Only bundle indexes define pages. Versioned manuscripts can live beside them.
+      page_sources = Dir.glob(File.join(content_root, "**", "{index,_index}{,.zh-cn}.md"))
+      entries = page_sources.sort.map { |path| read_entry(path, content_root) }
       entries.reject! { |entry| entry[:metadata]["draft"] == true && !site.config["show_drafts"] }
       routes = entries.to_h { |entry| [[entry[:key], entry[:lang]], entry[:url]] }
       site.data["content_index"] = entries.map { |entry| summary(entry) }
