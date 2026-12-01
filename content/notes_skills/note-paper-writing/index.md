@@ -1,47 +1,48 @@
 +++
-title = 'Note on Academic Writing'
+title = 'How to write a research paper well'
 author = 'Di Yu'
 date = 2026-11-29
 draft = false
 +++
 
-AI can improve writing quality, but a better human draft still leads to a better paper after AI polishing. It is therefore still important to know how to write a paper well. In this note, I share my experience in academic writing and my view of what makes a research paper "well written". I hope it helps you increase the impact of your research.
+<!-- ## Writing a research paper that readers can follow -->
 
-"Well written" means "easy to follow" and "helpful". To write such a paper, you need to know who your audience is, and then do your best to minimize the effort these readers need to understand the paper while maximizing what they learn from it. A well-written paper builds a logical flow from well-known, general matters to novel, specific ones: it introduces what the community is interested in, and explains clearly and convincingly how your work contributes to it. Many beginners fail at this because they focus exclusively on "what we did". This can bore or frustrate readers. Most readers care more about "so what?" or "why does it matter?", yet they cannot find the answers in the manuscript, at least not with reasonable effort. The following five tips address this problem.
+AI can polish individual sentences, but it is most effective when the first draft already makes a clear argument. That is why it is still worth learning to write a research paper well. In this note, I share five lessons from my experience writing papers on integrated lasers.
 
-## 1. Write in a logical order
+To me, a well-written paper is both easy to follow and worth reading. As a writer, my goal is to help readers learn something useful without making them work harder than necessary. Start by asking two questions: *What do my readers already know? What do I want them to learn?* A good paper moves from a problem the research community recognizes to a specific contribution that changes how readers understand or address it. A common mistake is to focus exclusively on “What did we do?” Readers may understand every measurement you describe and still finish the paper wondering, “So what?” What is missing is a clear link between your contribution and a question your readers care about. The following five practices can help you make that connection.
 
-In the results section, present each finding in the order *motivation → methods → results → discussion*. For example:
+**1. Present information in the order readers need it.**
 
-> To evaluate the robustness of single-mode emission in a DFB laser (motivation), we measure its optical spectrum at various pump currents (methods). As shown in Fig. 1a, the measured spectra consistently exhibit a single peak for pump currents from 50 mA to 400 mA (results). This contrasts with conventional DBR lasers, which can enter the multimode regime at certain pump currents, and demonstrates that single-mode emission in the DFB laser is robust against changes in the pump condition (discussion).
+When presenting an experiment, a useful sequence is *motivation → method → result → interpretation*. For example:
 
-## 2. Follow the conventional structure and manage the level of detail
+> To determine whether a distributed-feedback (DFB) laser maintains single-mode emission as the injection current changes, we measured its optical spectrum at currents ranging from 50 to 400 mA. At every current tested, the spectrum showed a single resolved peak (Fig. 1a). These measurements indicate that single-mode emission persists across the sampled current range.
 
-A typical research paper in my field (integrated laser development) has five sections in the main text: abstract, introduction, design, results, and discussion.
+The first sentence tells readers what question the measurement answers, clarifying the motivation and method. The second states what result was observed, and the third interpret what that observation means. If you also measured a distributed Bragg reflector (DBR) laser that exhibited multiple peaks at some currents, introduce that comparison here. It gives readers a concrete reason to care about the DFB result.
 
-**Abstract.** A well-written abstract is structured as follows:
+**2. Give each section a distinct job.**
 
-1. **Problem** (1–2 sentences): move from the general background to the specific problem.
-2. **Contribution** (1 sentence): state how we solve the problem, usually beginning with "Here we..." or "In this work, we...". This is the single most important sentence in a paper.
-3. **Methods and key results** (2–4 sentences).
-4. **Discussion** (0–1 sentence): explain the impact of the work.
+In my field, a typical experimental paper includes an abstract, an introduction, a device-design section, results, and a discussion. These sections cover some of the same ground, but at different levels of detail.
 
-The abstract deserves several rounds of revision before you write the rest of the paper, because it serves as the guideline for organizing the whole main text.
+For the **abstract**, I find the following outline useful: introduce the problem in one or two sentences; state the contribution in one sentence; describe the approach and key results in two to four sentences; and, if useful, close with a sentence explaining why the work matters. The contribution statement, often beginning with “Here we…,” is the sentence I spend the most time on. Drafting it early helps me organize the paper; revisiting it afterward helps me check that the results support the claim.
 
-**Introduction.** Divide the introduction into two parts: the last paragraph (Part II) and the paragraphs before it (Part I). Part I "decompresses" the problem statement in the abstract, and here you need references to support the way you raise the problem. Part II summarizes the paper, focusing on the contribution, methods, and results; you can describe the methods and results in more detail here than in the abstract. Because this part summarizes what you did and found, rather than the motivation and significance, avoid citing references here.
+The **introduction** usually has two parts. The opening paragraphs expand on the problem introduced in the abstract. This is where references do the most work: they establish what is known, what remains unresolved, and why the gap matters. The final paragraph turns to the present study and summarizes its contribution, approach, and findings in more detail than the abstract allows. Because the focus is now on your own work, this paragraph often needs few citations.
 
-**Design and results.** How to write the design section varies from case to case, and the results section is covered in the first tip, so I will not go into them here.
+The **design section** depends on the study, while the **results section** can follow the sequence described in the first tip. The **discussion** serves a different purpose: it explains what the findings mean. Rather than repeating the abstract or listing the measurements again, return to a result or a number only when it helps readers understand an implication, a limitation, or a comparison.
 
-**Discussion.** The discussion is the third place where you summarize the paper, after the abstract and the last paragraph of the introduction. However, it should contain only discussion, not methods or results. This means you should avoid quoting specific numbers here and keep the discussion at a relatively high level.
+**3. Pair a method with its purpose and a result with its significance.**
 
-## 3. Put motivation and significance in the same sentence
+“We characterized the laser using self-heterodyne detection” tells readers what you did but leaves them to infer why. A more informative version is: “To assess the laser’s temporal coherence, we measured its frequency-noise spectrum using self-heterodyne detection.” The sentence moves from the property of interest to the observable and then to the measurement method.
 
-When you describe what you did or found, state the motivation of the method or the significance of the result in the same sentence. For example, instead of "We measured a laser output power of 60 mW.", you could write "We measured a laser output power of 60 mW, the highest value reported for lasers of this type." Similarly, rather than "We characterize the laser using self-heterodyne detection.", a better sentence is "To quantify the laser coherence, we characterize the frequency noise spectrum of the laser using self-heterodyne detection." Notice the flow from general to specific in this sentence: the frequency noise spectrum is a specific representation of laser coherence, and self-heterodyne detection is a practical way to measure this spectrum.
+The same principle applies to results. “The laser delivered 60 mW of output power” is clear, but the number means more with a point of comparison. If the literature supports the claim, you might write: “The laser delivered 60 mW of output power, the highest reported for this class of devices under comparable conditions.” If the comparison is not well established, the simpler sentence is better.
 
-## 4. Connect sentences naturally
+**4. Let each sentence prepare the reader for the next.**
 
-Here, "naturally" means "as readers expect". For example, after reading "Conventional DBR lasers are susceptible to mode hops that undermine their continuous, stable operation.", readers expect the next sentence to state either (1) a solution the authors propose or (2) the practical impact of this issue. If no such sentence follows, readers will be confused about why the authors wrote that sentence at this point. To avoid this confusion and keep the text coherent, write the sentence readers expect. If that sentence does not fit your narrative, then the sentence "Conventional DBR lasers ..." is potentially misleading and should be revised accordingly.
+Consider this statement: “Conventional DBR lasers are susceptible to mode hops that disrupt stable operation.” It raises a question. Why are mode hops a problem for the application? Or how does your design prevent them? Either question provides a natural direction for the next sentence.
 
-## 5. Choose your words precisely
+If the paragraph instead turns immediately to an unrelated design detail, the reader has to guess why mode hopping was mentioned. The fix is not necessarily to add a transition word. Sometimes the better edit is to move the original sentence to the paragraph where you answer the question it raises.
 
-Be meticulous about wording. For example, "simulation of an optical waveguide" is imprecise; write something like "simulation of the TE₀ mode profile in a waveguide" instead. Likewise, the caption of a measurement-setup diagram should read "(a) Schematic of the measurement setup" rather than just "(a) Measurement setup". After all, you cannot put a setup in a figure; you can only draw a schematic of it. Captions should also state how the results were obtained: "(a) Dispersion relation of the waveguide" should be "(a) Simulated/Measured/Calculated dispersion relation of the waveguide".
+**5. Choose words that identify exactly what you mean.**
+
+“We simulated an optical waveguide” is grammatical, but it does not tell readers what the simulation produced. If the result is a mode profile, say so: “We simulated the fundamental transverse-electric (TE₀) mode profile of the waveguide.”
+
+The same care improves figure captions. “Schematic of the measurement setup” tells readers they are looking at a diagram rather than a photograph. Likewise, “Measured dispersion relation of the waveguide” is more informative than “Dispersion relation of the waveguide.” If the curve was simulated or analytically calculated instead, say so. Often, one well-chosen word is enough to tell readers what kind of evidence they are looking at.
