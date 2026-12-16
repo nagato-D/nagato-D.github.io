@@ -12,6 +12,7 @@ class LegacyRoutes < Jekyll::Generator
     ["en", "zh-cn"].each do |lang|
       prefix = lang == "en" ? "" : "/zh-cn"
       targets = { "#{prefix}/page/1/" => "#{prefix}/" }
+      targets["#{prefix}/favorites/"] = "#{prefix}/anime/"
       %w[categories categories/markdown categories/markdown/page/1 tags tags/html tags/html/page/1 tags/markdown tags/markdown/page/1].each do |path|
         targets["#{prefix}/#{path}/"] = "#{prefix}/posts/"
       end

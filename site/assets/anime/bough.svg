@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 550" width="450" height="550">
+  <defs>
+    <path id="b" d="M0 0Q-20-48 16-121Q51-39 0 0Z"/>
+    <g id="sprig">
+      <path d="M0 0Q-7-83 32-179" fill="none" stroke="#785140" stroke-width="5"/>
+      <use href="#b" transform="translate(0 -22) rotate(-55) scale(1 1.2)"/>
+      <use href="#b" transform="translate(6 -39) rotate(51) scale(.9 1.14)"/>
+      <use href="#b" transform="translate(11 -100) rotate(-39) scale(.78 1.1)"/>
+      <use href="#b" transform="translate(18 -132) rotate(44) scale(.85 1.06)"/>
+      <use href="#b" transform="translate(28 -168) rotate(4) scale(.93 1.14)"/>
+    </g>
+  </defs>
+  <g fill="#785140">
+    <path fill="none" stroke="#785140" stroke-width="13" d="M-37 567Q73 434 104 238M36 476Q119 400 184 441"/>
+    <use href="#sprig" transform="translate(103 244) rotate(-6) scale(1.11 1)"/>
+    <use href="#sprig" transform="translate(95 292) rotate(52) scale(.9 .88)"/>
+    <use href="#sprig" transform="translate(165 437) rotate(85) scale(1.16 .94)"/>
+    <use href="#sprig" transform="translate(27 497) rotate(-18) scale(1.1)"/>
+  </g>
+</svg>

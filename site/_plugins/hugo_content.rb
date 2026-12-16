@@ -319,6 +319,7 @@ module PreservedHugoContent
         page = Jekyll::PageWithoutAFile.new(site, site.source, entry[:url].delete_prefix("/"), "index.html")
         other_lang = entry[:lang] == "en" ? "zh-cn" : "en"
         layout = { "home" => "about", "section" => "page", "page" => "page", "note" => "note" }.fetch(entry[:kind])
+        layout = "anime" if entry[:key] == "anime"
         page.data.merge!(entry[:metadata])
         page.data.merge!(summary(entry))
         page.data.merge!("layout" => layout, "permalink" => entry[:url],

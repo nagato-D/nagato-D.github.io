@@ -690,9 +690,9 @@ defaultContentLanguageInSubdir = false
   weight = 3
 
 [[languages.en.menu.main]]
-  identifier = "favorites"
-  name = "Favorites"
-  pageRef = "/favorites"
+  identifier = "anime"
+  name = "Anime"
+  pageRef = "/anime"
   weight = 4
 
 [[languages.zh-cn.menu.main]]
@@ -714,9 +714,9 @@ defaultContentLanguageInSubdir = false
   weight = 3
 
 [[languages.zh-cn.menu.main]]
-  identifier = "favorites"
-  name = "兴趣收藏"
-  pageRef = "/favorites"
+  identifier = "anime"
+  name = "Anime"
+  pageRef = "/anime"
   weight = 4
 
 [[languages.en.menu.main]]

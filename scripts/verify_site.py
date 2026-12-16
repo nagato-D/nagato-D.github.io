@@ -155,7 +155,8 @@ class Audit:
         chinese = entry["lang"] == "zh-cn"
         prefix = "/zh-cn" if chinese else ""
         nav = soup.select_one("#navbar")
-        for label, path in [("笔记" if chinese else "Notes", "/posts/"), ("随想" if chinese else "Thoughts", "/thoughts/")]:
+        for label, path in [("笔记" if chinese else "Notes", "/posts/"),
+                            ("随想" if chinese else "Thoughts", "/thoughts/"), ("Anime", "/anime/")]:
             if not nav or not any(a.get_text(" ", strip=True) == label and a.get("href") == prefix + path for a in nav.select("a[href]")):
                 self.error("navigation", page=relative, label=label, expected=prefix + path)
         switch = soup.select_one("a.language-switch")
@@ -195,6 +196,122 @@ class Audit:
                     new_code = [node.get_text().rstrip() for node in article.select("pre code")]
                     if old_code != new_code:
                         self.error("changed_code_blocks", page=relative, old_count=len(old_code), new_count=len(new_code))
+
+    def verify_anime(self):
+        """Compare the bilingual galleries and their fallback links with the public catalog."""
+        data = self.source / "site/_data"
+        works = json.loads((data / "anime.json").read_text(encoding="utf-8"))
+        aliases = json.loads((data / "anime_aliases.json").read_text(encoding="utf-8"))
+        tiers = ["Greatest of All Time", "Masterpiece", "Excellent", "Good"]
+        slugs, names, releases = set(), set(), set()
+        identities = {}
+        for work in works:
+            slug = work["slug"]
+            if not re.fullmatch(r"[a-z0-9-]+", slug) or slug in slugs or work.get("tier") not in range(1, 5):
+                self.error("anime_record", slug=slug)
+            slugs.add(slug)
+            for key in ("official", "artwork"):
+                target = urlparse(work.get(key, ""))
+                if target.scheme != "https" or not target.hostname:
+                    self.error("anime_link", slug=slug, field=key)
+            for folder in ("covers", "art"):
+                image = f"assets/anime/{folder}/{slug}.webp"
+                if image not in self.files or (self.output / image).stat().st_size == 0:
+                    self.error("anime_image", file=image)
+            if not work.get("runs"):
+                self.error("anime_missing_release", slug=slug)
+            for run in work.get("runs", []):
+                required = ("year", "episodes", "source")
+                if not all(isinstance(run.get(k), int) and run[k] > 0 for k in required):
+                    self.error("anime_release", slug=slug, release=run.get("source"))
+                if run.get("source") in releases:
+                    self.error("anime_duplicate_release", slug=slug, release=run.get("source"))
+                releases.add(run.get("source"))
+                for key in ("staffPage", "editingSource", "supplement"):
+                    if key not in run:
+                        continue
+                    url = urlparse(run[key])
+                    if url.scheme != "https" or not url.hostname:
+                        self.error("anime_link", slug=slug, field=key)
+                credits = run.get("credits", {})
+                expected = {"studio", "director", "writing", "music"}
+                if not expected.issubset(credits):
+                    self.error("anime_missing_credits", slug=slug, release=run.get("source"),
+                               roles=sorted(expected.difference(credits)))
+                if not {"producer", "animationProducer", "planningProducer"}.intersection(credits):
+                    self.error("anime_missing_producer", slug=slug, release=run.get("source"))
+                credited = set()
+                for role, people in credits.items():
+                    if (not isinstance(people, list) or not people
+                            or not all(isinstance(n, str) and n.strip() for n in people)
+                            or len(set(people)) != len(people)):
+                        self.error("anime_invalid_credit", slug=slug, role=role)
+                    else:
+                        credited.update(people)
+                names.update(credited)
+                profiles = run.get("identities", {})
+                for name, profile in profiles.items():
+                    if name not in credited or not isinstance(profile, int) or profile <= 0:
+                        self.error("anime_identity", slug=slug, name=name)
+                        continue
+                    identities.setdefault(name, set()).add(profile)
+                for name in credited:
+                    if name not in profiles:
+                        identities.setdefault(name, set()).add(None)
+
+        # If a name needs disambiguation, the same rule applies to every release.
+        for name, profiles in identities.items():
+            if None in profiles and len(profiles) > 1:
+                self.error("anime_ambiguous_identity", name=name)
+
+        # A spelling used for search must never merge two people's credits.
+        # Only the explicit, sourced groups are used to join filmographies.
+        grouped = set()
+        for group in aliases["groups"]:
+            variants = set(group["names"])
+            source = urlparse(group.get("source", ""))
+            if (len(variants) < 2 or grouped & variants or not variants <= names
+                    or any(identities.get(n, {None}) != {None} for n in variants)
+                    or source.scheme != "https" or not source.hostname):
+                self.error("anime_credit_group", names=group["names"])
+            grouped.update(variants)
+
+        for name, profile in aliases.get("profiles", {}).items():
+            if (name not in names or identities.get(name) != {None}
+                    or not isinstance(profile, int) or profile <= 0):
+                self.error("anime_profile", name=name)
+        for name, url in aliases.get("websites", {}).items():
+            target = urlparse(url)
+            if name not in names or target.scheme != "https" or not target.hostname:
+                self.error("anime_website", name=name)
+
+        for prefix in ("", "zh-cn/"):
+            previous, target = prefix + "favorites/index.html", "/" + prefix + "anime/"
+            redirect = self.soup(previous).select_one("meta[http-equiv=refresh]") if previous in self.files else None
+            if not redirect or redirect.get("content") != "0; url=" + target:
+                self.error("anime_legacy_route", page=previous, expected=target)
+            page = prefix + "anime/index.html"
+            if page not in self.files:
+                self.error("anime_missing_page", page=page)
+                continue
+            soup = self.soup(page)
+            catalog = soup.select_one("#catalog")
+            if not catalog or json.loads(catalog.string) != {"works": works, "aliases": aliases, "tiers": tiers}:
+                self.error("anime_catalog", page=page)
+            for i, tier in enumerate(tiers, start=1):
+                expected = [(w["slug"], w["official"], w["title"]) for w in works if w["tier"] == i]
+                cards = soup.select(f".chapter-{i} a.work")
+                actual = [(a.get("data-slug"), a.get("href"), a.select_one(".work-name").get_text(strip=True)
+                           if a.select_one(".work-name") else "") for a in cards]
+                if actual != expected:
+                    self.error("anime_tier", page=page, tier=tier)
+                for a in cards:
+                    image = a.select_one("img")
+                    src = f"/assets/anime/covers/{a.get('data-slug')}.webp"
+                    fallback = a.select_one("noscript img") if i > 1 else a.select_one("img[fetchpriority=high]")
+                    if not image or image.get("src") != src or not fallback:
+                        self.error("anime_cover", page=page, expected=src)
+        self.counts.update(anime_titles=len(works), anime_releases=sum(len(w.get("runs", [])) for w in works))
 
     def verify_links(self):
         checked = 0
@@ -262,6 +379,7 @@ class Audit:
             if counterpart not in routes:
                 self.error("missing_translation", source=entry["source"], expected=counterpart)
         self.counts.update({"source_pages": len(entries), "output_html": sum(path.endswith(".html") for path in self.files)})
+        self.verify_anime()
         self.verify_links()
         self.verify_files()
         return {"counts": self.counts, "errors": self.errors, "warnings": self.warnings}

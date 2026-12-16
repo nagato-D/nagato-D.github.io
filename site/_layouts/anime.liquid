@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="{{ page.html_lang }}">
+  <head>
+    {% include metadata.liquid %}
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <meta name="theme-color" content="#fbf3e6">
+    {% assign base = '/assets/anime' | relative_url %}
+    <link rel="icon" href="{{ base }}/mark.svg" type="image/svg+xml">
+    <link rel="preload" href="{{ base }}/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ base }}/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ base }}/gallery.css?v={{ site.time | date: '%s' }}">
+    <script src="{{ base }}/gallery.js?v={{ site.time | date: '%s' }}" defer></script>
+  </head>
+  {% assign zh = false %}
+  {% if page.lang == 'zh-cn' %}{% assign zh = true %}{% endif %}
+  {% assign tiers = "Greatest of All Time|Masterpiece|Excellent|Good" | split: "|" %}
+  {% assign anchors = "all-time|masterpiece|excellent|good" | split: "|" %}
+  {% assign total = site.data.anime | size %}
+  <body data-base="{{ base }}">
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="M3.5 12h17m-7-7 7 7-7 7"/></symbol>
+      <symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.2 5.2"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.5v3m0 15v3M1.5 12h3m15 0h3M4.6 4.6 6.7 6.7m10.6 10.6 2.1 2.1m0-14.8-2.1 2.1M6.7 17.3l-2.1 2.1"/></symbol>
+      <symbol id="i-still" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7m4-7v7"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2.5 8.5h19m-19 7h19"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+      <symbol id="i-fold" viewBox="0 0 24 24"><path d="M2 7h5v10H2zm8 0h5v10h-5zm8 0h4v10h-4z"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+      <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    </svg>
+    <a class="skip" href="#main-content">{% if zh %}跳到作品{% else %}Skip to collection{% endif %}</a>
+    <div class="daylight" aria-hidden="true">
+      <div class="blush"></div><div class="haze"></div>
+      <div class="sunbeams"></div><div class="leaves"></div>
+      <div class="grain"></div>
+    </div>
+    <header class="mast">
+      <div class="mast-inner">
+        <h1><a href="#all-time"><img src="{{ base }}/mark.svg" alt="" width="34" height="34">{{ page.title }}</a></h1>
+        <div class="tools">
+          <button class="find js-only" type="button" aria-haspopup="dialog" aria-label="{% if zh %}搜索作品或主创{% else %}Search titles or creators{% endif %}">
+            <svg aria-hidden="true"><use href="#i-search"/></svg><span>{% if zh %}搜索{% else %}Search{% endif %}</span>
+          </button>
+          <a class="language-switch" href="{{ page.translation_url | relative_url }}" lang="{% if zh %}en{% else %}zh-CN{% endif %}" hreflang="{% if zh %}en{% else %}zh-CN{% endif %}">{% if zh %}EN{% else %}中文{% endif %}</a>
+          <button class="ambient js-only" type="button" aria-pressed="true" aria-label="{% if zh %}流动的光影{% else %}Moving sunlight{% endif %}" title="{% if zh %}暂停光影{% else %}Pause sunlight{% endif %}">
+            <svg aria-hidden="true"><use href="#i-sun"/></svg><svg aria-hidden="true"><use href="#i-still"/></svg>
+          </button>
+          <details class="menu">
+            <summary aria-label="{% if zh %}打开导航{% else %}Navigation{% endif %}"><svg aria-hidden="true"><use href="#i-menu"/></svg><svg aria-hidden="true"><use href="#i-close"/></svg></summary>
+            <nav id="navbar" aria-label="{% if zh %}导航{% else %}Navigation{% endif %}">
+              <div class="jump-menu">
+                {% for t in tiers %}<a href="#{{ anchors[forloop.index0] }}" lang="en">{{ t }}<svg aria-hidden="true"><use href="#i-out"/></svg></a>{% endfor %}
+              </div>
+              <button class="people-link js-only" aria-haspopup="dialog">{% if zh %}主创索引{% else %}Creator index{% endif %}<svg aria-hidden="true"><use href="#i-next"/></svg></button>
+              <div class="site-menu">{% for item in site.data.navigation[page.lang] %}<a href="{{ item.path | relative_url }}" {% if item.key == 'anime' %}aria-current="page"{% endif %}>{{ item.title }}</a>{% endfor %}</div>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+    <main id="main-content">
+      <article>
+        {% for tier in tiers %}
+        {% assign tier_num = forloop.index %}
+        {% assign slug = anchors[forloop.index0] %}
+        {% assign works = site.data.anime | where: "tier",tier_num %}
+        <section id="{{ slug }}" class="chapter chapter-{{ tier_num }}" aria-labelledby="title-{{ slug }}">
+          <div class="shelf">
+            {% if forloop.first %}
+              <div class="chapter-title opening">
+                <svg class="rise" viewBox="0 0 106 39" aria-hidden="true">
+                  <path d="M38 30a15 15 0 1 1 30 0" fill="currentColor" stroke="none"/>
+                  <path d="M8 30h90M23 34h60M43 38h20M53 1v9M45.6 4.3l2.1 6.3M38 5l5 8M32 11l5.7 5M27 15l7.9 5M26 23l6 1.7M60.4 4.3l-2.1 6.3M68 5l-5 8M74 11l-5.7 5M79 15l-7.9 5M80 23l-6 1.7"/>
+                </svg>
+                <h2 id="title-{{ slug }}" lang="en">Greatest <em>of All Time</em></h2>
+              </div>
+            {% else %}
+              <div class="chapter-title">
+                <h2 id="title-{{ slug }}" lang="en">{{ tier }}<sup>{{ works.size }}</sup></h2>
+                <div class="controls js-only">
+                  <button class="view-all" aria-expanded="false" aria-controls="rail-{{ slug }}">
+                    <svg aria-hidden="true"><use href="#i-grid"/></svg><span>{% if zh %}查看全部{% else %}View all{% endif %}</span>
+                  </button>
+                  <button class="prev step" aria-controls="rail-{{ slug }}" aria-label="{% if zh %}上一组{% else %}Previous group{% endif %}"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+                  <button class="next step" aria-controls="rail-{{ slug }}" aria-label="{% if zh %}下一组{% else %}Next group{% endif %}"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+                </div>
+              </div>
+            {% endif %}
+            <div class="rail" id="rail-{{ slug }}">
+              {% for work in works %}
+                {% assign first = work.runs.first %}
+                <a href="{{ work.official | escape }}" class="work" data-slug="{{ work.slug }}" target="_blank" rel="noopener noreferrer">
+                  <span class="print">
+                    {% if tier_num > 1 %}<noscript>{% endif %}
+                    <img src="{{ base }}/covers/{{ work.slug }}.webp" width="{{ work.width }}" height="{{ work.height }}" {% if tier_num == 1 %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" alt="">
+                    {% if tier_num > 1 %}</noscript>{% endif %}
+                  </span>
+                  <span class="caption">
+                    <span class="work-name" lang="zh-CN">{{ work.title | escape }}</span>
+                    {% if tier_num <= 2 %}<span class="byline">{{ first.year }}<span class="studio"><span class="sep">·</span>{{ first.credits.studio | join: " / " | escape }}</span></span>{% endif %}
+                  </span>
+                </a>
+              {% endfor %}
+            </div>
+            {% if tier_num > 1 %}<div class="track js-only" aria-hidden="true"><i></i></div>{% endif %}
+          </div>
+          {% if forloop.first %}
+            <a class="explore" href="#masterpiece">{% if zh %}继续浏览{% else %}Explore more{% endif %}<svg aria-hidden="true"><use href="#i-next"/></svg></a>
+          {% endif %}
+        </section>
+        {% endfor %}
+      </article>
+    </main>
+    <footer>
+      <div>
+        <a class="signature" href="{% if zh %}{{ '/zh-cn/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">Di Yu</a>
+        <span>{% if zh %}{{ total }} 部作品，同档不分先后{% else %}{{ total }} titles, unranked within each tier{% endif %}</span>
+      </div>
+      <button class="people-link js-only" aria-haspopup="dialog">{% if zh %}主创索引{% else %}Creator index{% endif %}<svg aria-hidden="true"><use href="#i-next"/></svg></button>
+      <a class="back-top" href="#all-time">{% if zh %}回到顶部{% else %}Back to top{% endif %}<svg aria-hidden="true"><use href="#i-next"/></svg></a>
+    </footer>
+    <dialog id="viewer" aria-labelledby="work-title">
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <button class="return" hidden><svg aria-hidden="true"><use href="#i-next"/></svg><span></span></button>
+          <span class="current-tier" lang="en"></span>
+          <div class="dialog-actions">
+            <a class="language-switch" href="{{ page.translation_url | relative_url }}" lang="{% if zh %}en{% else %}zh-CN{% endif %}">{% if zh %}EN{% else %}中文{% endif %}</a>
+            <button class="previous-work" aria-label="{% if zh %}上一部{% else %}Previous title{% endif %}"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+            <button class="next-work" aria-label="{% if zh %}下一部{% else %}Next title{% endif %}"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+            <button class="close" autofocus aria-label="{% if zh %}关闭{% else %}Close{% endif %}"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+          </div>
+        </div>
+        <span class="spoken-title" aria-live="polite" aria-atomic="true"></span>
+        <div id="detail"></div>
+      </div>
+    </dialog>
+    <dialog id="index" aria-label="{% if zh %}查找作品与主创{% else %}Find titles and creators{% endif %}">
+      <div class="dialog-inner">
+        <div class="search-box">
+          <svg aria-hidden="true"><use href="#i-search"/></svg>
+          <button class="back-index" aria-label="{% if zh %}返回上一步{% else %}Go back{% endif %}" hidden><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+          <input id="query" type="search" autocomplete="off" autofocus aria-label="{% if zh %}搜索{% else %}Search{% endif %}" placeholder="{% if zh %}片名、主创、制作公司或年份{% else %}Title, creator, studio or year{% endif %}">
+          <a class="language-switch" href="{{ page.translation_url | relative_url }}" lang="{% if zh %}en{% else %}zh-CN{% endif %}">{% if zh %}EN{% else %}中文{% endif %}</a>
+          <button class="close" aria-label="{% if zh %}关闭搜索{% else %}Close search{% endif %}"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="index-info">
+          <div class="modes" role="group" aria-label="{% if zh %}搜索范围{% else %}Search within{% endif %}">
+            <button class="titles-mode" aria-pressed="true">{% if zh %}作品{% else %}Titles{% endif %}</button>
+            <button class="people-mode" aria-pressed="false">{% if zh %}主创{% else %}Creators{% endif %}</button>
+          </div>
+          <span role="status"></span>
+          <button class="clear">{% if zh %}清除{% else %}Clear{% endif %}</button>
+        </div>
+        <div class="role-filter" hidden>
+          <label>{% if zh %}按职务筛选{% else %}Filter by role{% endif %}<select id="role-select"></select><svg aria-hidden="true"><use href="#i-down"/></svg></label>
+        </div>
+        <div id="results"></div>
+      </div>
+    </dialog>
+    <dialog id="art" aria-label="{% if zh %}作品海报{% else %}Poster{% endif %}">
+      <button class="close" autofocus aria-label="{% if zh %}关闭大图{% else %}Close poster{% endif %}"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      <img alt="">
+    </dialog>
+    <script id="catalog" type="application/json">{"works":{{ site.data.anime | jsonify | replace: '<', '\u003c' }},"aliases":{{ site.data.anime_aliases | jsonify | replace: '<', '\u003c' }},"tiers":{{ tiers | jsonify }}}</script>
+  </body>
+</html>
