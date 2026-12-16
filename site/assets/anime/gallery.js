@@ -6,6 +6,7 @@
   const html = document.documentElement;
   const zh = html.lang === 'zh-CN';
   const say = (en, cn) => zh ? cn : en;
+  const workTitle = w => say(w.titleEn, w.title);
   const {works, aliases, tiers} = JSON.parse($('#catalog').textContent);
   const base = document.body.dataset.base;
   const bySlug = new Map(works.map(work => [work.slug, work]));
@@ -56,24 +57,12 @@
       if (!people.has(name)) people.set(name, []);
       people.get(name).push(w);
     }
-    const title = normalize([w.title,w.native,...w.aliases].join(' '));
+    const title = normalize([w.title,w.titleEn,w.native,...w.aliases].join(' '));
     const runs = w.runs.map(r => normalize([r.year,r.label,r.labelZh,
       ...Object.values(r.credits).flat().map(enhancedName)].join(' ')));
     lookup.set(w.slug,{title,runs});
   }
 
-  const ambient = $('.ambient');
-  function sunlight(enabled) {
-    html.classList.toggle('still', !enabled);
-    ambient.setAttribute('aria-pressed', String(enabled));
-    ambient.title = enabled ? say('Pause sunlight','暂停光影') : say('Resume sunlight','恢复光影');
-  }
-  try { sunlight(localStorage.getItem('anime.daylight') !== 'off'); } catch { sunlight(true); }
-  ambient.addEventListener('click', () => {
-    const enabled = html.classList.contains('still');
-    sunlight(enabled);
-    try { localStorage.setItem('anime.daylight', enabled ? 'on' : 'off'); } catch {}
-  });
   function header() {
     html.classList.toggle('scrolled', window.scrollY > 42);
   }
@@ -333,21 +322,21 @@
       (run.supplement ? external(run.supplement,say('Additional credits','补充署名')) : '') +
       (run.editingSource ? external(run.editingSource,say('Editing credits','剪辑资料')) : '') +
       external(w.artwork,say('Artwork source','图片出处')) + '</div>' + rights;
-    $('.spoken-title').textContent = w.title + (w.runs.length>1 ? ' · ' + runName(w,run) : '');
+    $('.spoken-title').textContent = workTitle(w) + (w.runs.length>1 ? ' · ' + runName(w,run) : '');
     switchLanguage(workPath(w,currentRun));
   }
   function render(w, index) {
     currentWork = w;
     const originalLang=w.language || (titleLang(w.native)==='en' ? 'en' : 'ja');
-    const native = normalize(w.title) !== normalize(w.native) ?
+    const title = workTitle(w);
+    const native = normalize(title.replaceAll('×','x')) !== normalize(w.native.replaceAll('×','x')) ?
       '<p class="native" lang="'+originalLang+'">' + esc(w.native) + '</p>' : '';
     const src = base + '/art/' + w.slug + '.webp';
-    const title = esc(w.title);
     $('#detail').innerHTML =
       '<figure><button class="poster" aria-label="'+say('View full poster','查看大图')+'">' +
-      '<img src="'+src+'" width="'+w.width+'" height="'+w.height+'" alt="'+title+'">' + icon('zoom') +
+      '<img src="'+src+'" width="'+w.width+'" height="'+w.height+'" alt="'+esc(title)+'">' + icon('zoom') +
       '</button></figure><div class="information"><div class="intro">' +
-      '<h2 id="work-title" lang="'+titleLang(w.title)+'">'+formatTitle(w.title)+'</h2>' + native +
+      '<h2 id="work-title" lang="'+titleLang(title)+'">'+formatTitle(title)+'</h2>' + native +
       '<p class="summary">' + metadata(w) + '</p><div class="official">' +
       external(w.official,say('Official site','官方网站')) + '</div></div><div id="crew"></div></div>';
     $('.current-tier').textContent = tiers[w.tier-1];
@@ -375,7 +364,7 @@
     if(e.target.closest('.poster')) {
       const picture = $('img',zoom);
       picture.src = $('.poster img',viewer).src;
-      picture.alt = currentWork.title;
+      picture.alt = workTitle(currentWork);
       zoom.showModal();
     }
   });
@@ -471,6 +460,7 @@
     return Math.max(0,w.runs.indexOf(foundRuns.get(w)?.[0]));
   }
   function titleRow(w) {
+    const title = workTitle(w);
     const i=matchedRun(w);
     const name=matchedPerson(w,w.runs[i]);
     const credited = artist && namesByPerson.has(artist) ?
@@ -479,7 +469,7 @@
     const detail=name ? (credited===artist ? '' : displayName(credited)+' · ')+describe(task) : tiers[w.tier-1];
     return '<a class="result" data-slug="'+w.slug+'" href="'+workPath(w,i)+'">' +
       '<img src="'+base+'/covers/'+w.slug+'.webp" loading="lazy" alt=""><div><span class="work-name" lang="'+
-      titleLang(w.title)+'">'+formatTitle(w.title)+'</span><span class="byline">'+years(w,foundRuns.get(w))+sep+esc(detail)+
+      titleLang(title)+'">'+formatTitle(title)+'</span><span class="byline">'+years(w,foundRuns.get(w))+sep+esc(detail)+
       '</span></div>'+icon('next')+'</a>';
   }
   function refreshSearch(top=0) {
@@ -710,16 +700,6 @@
     const title=$('.work-name',link);
     title.lang=titleLang(title.textContent);
     if (title.lang==='en') title.innerHTML=formatTitle(title.textContent);
-    const work=bySlug.get(link.dataset.slug);
-    const music=work.runs[0].credits.music;
-    if (work.tier===1 && music?.length===1) {
-      const line=$('.byline',link);
-      const label=say('Music','作曲')+' · '+music[0];
-      line.innerHTML='<span class="year-studio">'+line.innerHTML+'</span><span class="composer">'+
-        esc(label)+'</span>';
-      link.setAttribute('aria-label',title.textContent+' '+$('.year-studio',link).textContent.replace('·',' · '));
-      link.setAttribute('aria-description',label);
-    }
     link.draggable=false;
     link.setAttribute('aria-haspopup','dialog');
   }

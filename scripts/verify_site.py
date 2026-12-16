@@ -202,7 +202,7 @@ class Audit:
         data = self.source / "site/_data"
         works = json.loads((data / "anime.json").read_text(encoding="utf-8"))
         aliases = json.loads((data / "anime_aliases.json").read_text(encoding="utf-8"))
-        tiers = ["Greatest of All Time", "Masterpiece", "Excellent", "Good"]
+        tiers = ["The Four Classics", "Masterpiece", "Excellent", "Good"]
         slugs, names, releases = set(), set(), set()
         identities = {}
         for work in works:
@@ -210,6 +210,10 @@ class Audit:
             if not re.fullmatch(r"[a-z0-9-]+", slug) or slug in slugs or work.get("tier") not in range(1, 5):
                 self.error("anime_record", slug=slug)
             slugs.add(slug)
+            english = work.get("titleEn")
+            if (not isinstance(english, str) or not english.strip()
+                    or re.search(r"[\u3040-\u30ff\u3400-\u9fff]", english)):
+                self.error("anime_english_title", slug=slug)
             for key in ("official", "artwork"):
                 target = urlparse(work.get(key, ""))
                 if target.scheme != "https" or not target.hostname:
@@ -295,16 +299,30 @@ class Audit:
                 self.error("anime_missing_page", page=page)
                 continue
             soup = self.soup(page)
+            heading = soup.select_one(".opening h2")
+            if not heading or heading.get_text().strip() != tiers[0]:
+                self.error("anime_opening", page=page)
+            if soup.select_one(".ambient"):
+                self.error("anime_sunlight_button", page=page)
             catalog = soup.select_one("#catalog")
             if not catalog or json.loads(catalog.string) != {"works": works, "aliases": aliases, "tiers": tiers}:
                 self.error("anime_catalog", page=page)
             for i, tier in enumerate(tiers, start=1):
-                expected = [(w["slug"], w["official"], w["title"]) for w in works if w["tier"] == i]
+                title_field = "title" if prefix else "titleEn"
+                group = [w for w in works if w["tier"] == i]
+                expected = [(w["slug"], w["official"], w.get(title_field)) for w in group]
                 cards = soup.select(f".chapter-{i} a.work")
                 actual = [(a.get("data-slug"), a.get("href"), a.select_one(".work-name").get_text(strip=True)
                            if a.select_one(".work-name") else "") for a in cards]
                 if actual != expected:
                     self.error("anime_tier", page=page, tier=tier)
+                if i == 1:
+                    for work, card in zip(group, cards):
+                        directors = work["runs"][0]["credits"]["director"]
+                        role = "监督" if prefix else ("Directors" if len(directors) > 1 else "Director")
+                        line = card.select_one(".director-line")
+                        if not line or line.get_text().strip() != role + " · " + " / ".join(directors):
+                            self.error("anime_director_caption", page=page, slug=work["slug"])
                 for a in cards:
                     image = a.select_one("img")
                     src = f"/assets/anime/covers/{a.get('data-slug')}.webp"

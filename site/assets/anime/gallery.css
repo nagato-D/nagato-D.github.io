@@ -79,7 +79,7 @@ button:disabled{opacity:.34;cursor:default}
 @keyframes warmth{0%{transform:translate(-2%,-2%)}55%{transform:translate(7%,5%) scale(1.04)}100%{transform:translate(3%,9%) scale(1.08)}}
 @keyframes haze{from{transform:translate(-3%,1%)}to{transform:translate(3%,-6%) scale(1.12)}}
 @keyframes light{from{transform:translate(-3%,0) rotate(-3deg);opacity:.96}to{transform:translate(4%,3%) rotate(2deg);opacity:.64}}
-html.still .daylight>div,html:has(dialog[open]) .daylight>div{animation-play-state:paused}
+html:has(dialog[open]) .daylight>div{animation-play-state:paused}
 
 /* Navigation */
 .mast{position:fixed;inset:0 0 auto;z-index:6;pointer-events:none}
@@ -91,15 +91,12 @@ html.still .daylight>div,html:has(dialog[open]) .daylight>div{animation-play-sta
 h1{font:400 31px/1 var(--book);letter-spacing:-.04em}
 h1 a{display:flex;align-items:center;gap:10px;padding:8px 0 3px}
 h1 img{margin-top:-6px;width:36px;height:36px}
-.tools,.find,.language-switch,.tools summary,.ambient{display:flex;align-items:center;justify-content:center}
+.tools,.find,.language-switch,.tools summary{display:flex;align-items:center;justify-content:center}
 .tools{gap:clamp(9px,1.45vw,25px);font-size:14px;font-weight:500}
 .tools>*,.tools summary{min-height:42px;min-width:36px}
 .find{gap:8px;padding:0 4px}
 .find svg{width:18px;height:18px}
 .language-switch{font-size:13px}
-.ambient svg{width:21px;height:21px;transition:transform .5s var(--spring)}
-.ambient[aria-pressed=true] svg+svg,.ambient[aria-pressed=false] svg:first-child{display:none}
-.ambient[aria-pressed=false]{color:var(--accent)}
 .people-link{display:flex;align-items:center;gap:7px;font-size:13px;min-height:42px}
 .people-link svg{width:16px}
 .menu .people-link{color:var(--accent)}
@@ -150,16 +147,23 @@ h2 em{font-weight:400;letter-spacing:-.046em}
 .work-name{font:400 18px/1.42 var(--book);letter-spacing:-.016em;overflow-wrap:anywhere;text-wrap:balance}
 .chapter-1 .caption{margin-top:clamp(22px,3.3svh,37px)}
 .chapter-1 .work-name{font-size:clamp(18px,1.55vw,25px);line-height:1.4;letter-spacing:.01em}
+/* Keep full English titles and line up the director credits in each row. */
+html:lang(en) .chapter-1 .caption{container-type:inline-size;flex:1}
+html:lang(en) .chapter-1 .work-name{
+  font-size:clamp(14px,9.7cqi,27px);line-height:1.2;letter-spacing:-.02em;margin-inline:-.43em
+}
+html:lang(en) .chapter-1 .byline{margin-top:auto}
+html:lang(en) .chapter:not(.chapter-1) .work-name{line-height:1.28}
 .byline{font:450 12px/1.5 var(--ui);color:var(--sub);letter-spacing:.01em;text-wrap:balance}
 .chapter-1 .byline{position:relative;width:100%}
-.year-studio,.composer{display:block;transition:opacity .28s,transform .35s var(--spring)}
-.composer{position:absolute;inset:0;opacity:0;transform:translateY(4px);color:#794026}
-.work:focus-visible .year-studio{opacity:0;transform:translateY(-4px)}
+.chapter-1 .year-studio,.director-line{display:block;transition:opacity .28s,transform .35s var(--spring)}
+.director-line{position:absolute;inset:0;opacity:0;transform:translateY(4px);color:#794026}
+.chapter-1 .work:focus-visible .year-studio{opacity:0;transform:translateY(-4px)}
 .work:focus-visible .print img{transform:translateY(-4px)}
-.work:focus-visible .composer{opacity:1;transform:translateY(0)}
+.work:focus-visible .director-line{opacity:1;transform:translateY(0)}
 @media(hover:hover){
-  .work:hover .year-studio{opacity:0;transform:translateY(-4px)}
-  .work:hover .composer{opacity:1;transform:translateY(0)}
+  .chapter-1 .work:hover .year-studio{opacity:0;transform:translateY(-4px)}
+  .work:hover .director-line{opacity:1;transform:translateY(0)}
 }
 .sep{display:inline-block;margin-inline:7px}
 .explore{position:absolute;left:50%;transform:translateX(-50%);bottom:clamp(15px,3.6svh,54px);display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sub);padding:10px 14px}
@@ -354,7 +358,6 @@ dialog[open]::backdrop{animation:shade .26s}
 @media(hover:hover){
   .work:hover .print img{transform:translateY(-4px);box-shadow:0 2px 3px #3a201d29,0 12px 20px -6px #3a201d47,0 23px 43px -9px #5d2b1e5e}
   .work:hover,.tools a:hover,.tools button:hover,.menu summary:hover,.explore:hover,.back-top:hover,.signature:hover,.source-links a:hover,.people-link:hover,.modes button:hover,.return:hover,.more summary:hover,.view-all:hover{color:var(--accent)}
-  .ambient[aria-pressed=true]:hover svg{transform:rotate(30deg)}
   .step:not(:disabled):hover,.close:hover,.dialog-actions button:hover,.result:hover{background:#81390e0c;color:var(--accent)}
   .credit button.name:hover{color:var(--accent);border-color:currentColor;border-bottom-style:solid}
 }
@@ -610,6 +613,7 @@ dialog[open]::backdrop{animation:shade .26s}
 @media(max-width:540px) and (max-height:613px), (max-width:540px) and (min-aspect-ratio:3/5){
   .chapter-1 .byline{display:none}
   .chapter-1 .shelf{width:clamp(60vw,70svh - 170px,76vw)}
+  :where(html:lang(en)) .chapter-1 .shelf{width:clamp(60vw,70svh - 184px,76vw)}
   .chapter-1 .opening{margin-inline:-7vw}
   .chapter-2 .print{width:64%}
   .chapter-3 .print{width:88%}
@@ -617,6 +621,7 @@ dialog[open]::backdrop{animation:shade .26s}
 @media(min-width:541px) and (max-width:760px){
   .chapter-1{padding:calc(var(--mast) + 9px) 0 63px}
   .chapter-1 .shelf{width:clamp(57vw,64svh - 186px,460px);min-width:0}
+  :where(html:lang(en)) .chapter-1 .shelf{width:clamp(54vw,64svh - 207px,440px)}
   .chapter-1 .rail{gap:clamp(22px,3svh,40px) 6vw;margin-top:3svh}
   .chapter-1 .caption{margin-top:12px;gap:2px}
   .chapter-1 .work-name{font-size:17px}
@@ -713,9 +718,23 @@ dialog[open]::backdrop{animation:shade .26s}
   .index-info{min-height:36px}
   .role-filter{padding-block:4px}
 }
+@media(min-width:761px) and (max-aspect-ratio:4/5){
+  html:lang(en) .chapter-1 .rail{margin-top:2.45svh;row-gap:2.4svh}
+  html:lang(en) .chapter-1{padding-bottom:70px}
+}
+@media(max-width:540px){
+  html:lang(en) .chapter-1 .rail{margin-top:min(2.5svh,24px);row-gap:min(2.45svh,24px)}
+}
+@media(max-width:475px){
+  html:lang(en) .chapter.chapter-4{--count:3;--gutter:4.8vw}
+  html:lang(en) .chapter-4 .print{width:83%}
+}
+@media(max-width:540px) and (max-height:710px){
+  html:lang(en) .rise{display:none}
+  html:lang(en) .chapter-1 .rail{row-gap:13px;margin-top:15px}
+}
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}
   *,*::before,*::after,dialog[open]::backdrop{animation:none!important;transition:none!important}
-  .tools .ambient{display:none}
   .work:is(:hover,:focus-visible) .print img{transform:none}
 }

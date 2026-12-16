@@ -13,7 +13,7 @@
   </head>
   {% assign zh = false %}
   {% if page.lang == 'zh-cn' %}{% assign zh = true %}{% endif %}
-  {% assign tiers = "Greatest of All Time|Masterpiece|Excellent|Good" | split: "|" %}
+  {% assign tiers = "The Four Classics|Masterpiece|Excellent|Good" | split: "|" %}
   {% assign anchors = "all-time|masterpiece|excellent|good" | split: "|" %}
   {% assign total = site.data.anime | size %}
   <body data-base="{{ base }}">
@@ -22,8 +22,6 @@
       <symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
       <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
       <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.2 5.2"/></symbol>
-      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.5v3m0 15v3M1.5 12h3m15 0h3M4.6 4.6 6.7 6.7m10.6 10.6 2.1 2.1m0-14.8-2.1 2.1M6.7 17.3l-2.1 2.1"/></symbol>
-      <symbol id="i-still" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7m4-7v7"/></symbol>
       <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2.5 8.5h19m-19 7h19"/></symbol>
       <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
       <symbol id="i-fold" viewBox="0 0 24 24"><path d="M2 7h5v10H2zm8 0h5v10h-5zm8 0h4v10h-4z"/></symbol>
@@ -44,9 +42,6 @@
             <svg aria-hidden="true"><use href="#i-search"/></svg><span>{% if zh %}搜索{% else %}Search{% endif %}</span>
           </button>
           <a class="language-switch" href="{{ page.translation_url | relative_url }}" lang="{% if zh %}en{% else %}zh-CN{% endif %}" hreflang="{% if zh %}en{% else %}zh-CN{% endif %}">{% if zh %}EN{% else %}中文{% endif %}</a>
-          <button class="ambient js-only" type="button" aria-pressed="true" aria-label="{% if zh %}流动的光影{% else %}Moving sunlight{% endif %}" title="{% if zh %}暂停光影{% else %}Pause sunlight{% endif %}">
-            <svg aria-hidden="true"><use href="#i-sun"/></svg><svg aria-hidden="true"><use href="#i-still"/></svg>
-          </button>
           <details class="menu">
             <summary aria-label="{% if zh %}打开导航{% else %}Navigation{% endif %}"><svg aria-hidden="true"><use href="#i-menu"/></svg><svg aria-hidden="true"><use href="#i-close"/></svg></summary>
             <nav id="navbar" aria-label="{% if zh %}导航{% else %}Navigation{% endif %}">
@@ -74,7 +69,7 @@
                   <path d="M38 30a15 15 0 1 1 30 0" fill="currentColor" stroke="none"/>
                   <path d="M8 30h90M23 34h60M43 38h20M53 1v9M45.6 4.3l2.1 6.3M38 5l5 8M32 11l5.7 5M27 15l7.9 5M26 23l6 1.7M60.4 4.3l-2.1 6.3M68 5l-5 8M74 11l-5.7 5M79 15l-7.9 5M80 23l-6 1.7"/>
                 </svg>
-                <h2 id="title-{{ slug }}" lang="en">Greatest <em>of All Time</em></h2>
+                <h2 id="title-{{ slug }}" lang="en">{{ tier | replace: 'Classics', '<em>Classics</em>' }}</h2>
               </div>
             {% else %}
               <div class="chapter-title">
@@ -98,8 +93,15 @@
                     {% if tier_num > 1 %}</noscript>{% endif %}
                   </span>
                   <span class="caption">
-                    <span class="work-name" lang="zh-CN">{{ work.title | escape }}</span>
-                    {% if tier_num <= 2 %}<span class="byline">{{ first.year }}<span class="studio"><span class="sep">·</span>{{ first.credits.studio | join: " / " | escape }}</span></span>{% endif %}
+                    <span class="work-name">{% if zh %}{{ work.title | escape }}{% else %}{{ work.titleEn | escape }}{% endif %}</span>
+                    {% if tier_num <= 2 %}
+                      <span class="byline">
+                        <span class="year-studio">{{ first.year }}<span class="studio"><span class="sep">·</span>{{ first.credits.studio | join: " / " | escape }}</span></span>
+                        {% if tier_num == 1 %}
+                          <span class="director-line">{% if zh %}监督{% elsif first.credits.director.size > 1 %}Directors{% else %}Director{% endif %} · <span lang="{{ work.language | default: 'ja' }}">{{ first.credits.director | join: " / " | escape }}</span></span>
+                        {% endif %}
+                      </span>
+                    {% endif %}
                   </span>
                 </a>
               {% endfor %}

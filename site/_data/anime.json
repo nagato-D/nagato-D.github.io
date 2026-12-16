@@ -2,6 +2,7 @@
   {
     "slug": "mushoku-tensei",
     "title": "无职转生",
+    "titleEn": "Mushoku Tensei: Jobless Reincarnation",
     "native": "無職転生 ～異世界行ったら本気だす～",
     "tier": 1,
     "official": "https://mushokutensei.jp/",
@@ -23,6 +24,7 @@
   {
     "slug": "haruhi",
     "title": "凉宫春日的忧郁",
+    "titleEn": "The Melancholy of Haruhi Suzumiya",
     "native": "涼宮ハルヒの憂鬱",
     "tier": 1,
     "official": "https://www.kyotoanimation.co.jp/works/haruhi/",
@@ -41,6 +43,7 @@
   {
     "slug": "madoka",
     "title": "魔法少女小圆",
+    "titleEn": "Puella Magi Madoka Magica",
     "native": "魔法少女まどか☆マギカ",
     "tier": 1,
     "official": "https://www.madoka-magica.com/tv/archives/",
@@ -57,6 +60,7 @@
   {
     "slug": "fate-stay-night",
     "title": "Fate/stay night",
+    "titleEn": "Fate/stay night [Unlimited Blade Works]",
     "native": "Fate/stay night [Unlimited Blade Works]",
     "tier": 1,
     "official": "https://www.fate-sn.com/ubw/",
@@ -75,6 +79,7 @@
   {
     "slug": "umamusume",
     "title": "赛马娘",
+    "titleEn": "Umamusume: Pretty Derby",
     "native": "ウマ娘 プリティーダービー",
     "tier": 2,
     "official": "https://anime-umamusume.jp/archive/1st/",
@@ -93,6 +98,7 @@
   {
     "slug": "saekano",
     "title": "路人女主的养成方法",
+    "titleEn": "Saekano -How to Raise a Boring Girlfriend-",
     "native": "冴えない彼女の育てかた",
     "tier": 2,
     "official": "https://www.saenai.tv/1st/",
@@ -110,6 +116,7 @@
   {
     "slug": "revue-starlight",
     "title": "少女☆歌剧 Revue Starlight",
+    "titleEn": "Revue Starlight",
     "native": "少女☆歌劇 レヴュースタァライト",
     "tier": 2,
     "official": "https://revuestarlight.com/",
@@ -126,6 +133,7 @@
   {
     "slug": "guilty-crown",
     "title": "罪恶王冠",
+    "titleEn": "Guilty Crown",
     "native": "ギルティクラウン",
     "tier": 2,
     "official": "https://guilty-crown.jp/",
@@ -142,6 +150,7 @@
   {
     "slug": "takagi",
     "title": "擅长捉弄的高木同学",
+    "titleEn": "Teasing Master Takagi-san",
     "native": "からかい上手の高木さん",
     "tier": 2,
     "official": "https://takagi3.me/1st/",
@@ -160,6 +169,7 @@
   {
     "slug": "delicious-in-dungeon",
     "title": "迷宫饭",
+    "titleEn": "Delicious in Dungeon",
     "native": "ダンジョン飯",
     "tier": 2,
     "official": "https://delicious-in-dungeon.com/",
@@ -176,6 +186,7 @@
   {
     "slug": "laid-back-camp",
     "title": "摇曳露营△",
+    "titleEn": "Laid-Back Camp",
     "native": "ゆるキャン△",
     "tier": 2,
     "official": "https://yurucamp.jp/first/",
@@ -194,6 +205,7 @@
   {
     "slug": "vinland-saga",
     "title": "冰海战记",
+    "titleEn": "VINLAND SAGA",
     "native": "ヴィンランド・サガ",
     "tier": 2,
     "official": "https://vinlandsaga.jp/",
@@ -211,6 +223,7 @@
   {
     "slug": "bocchi",
     "title": "孤独摇滚！",
+    "titleEn": "BOCCHI THE ROCK!",
     "native": "ぼっち・ざ・ろっく！",
     "tier": 2,
     "official": "https://bocchi.rocks/tv/",
@@ -227,6 +240,7 @@
   {
     "slug": "jojo",
     "title": "JOJO的奇妙冒险",
+    "titleEn": "JoJo’s Bizarre Adventure",
     "native": "ジョジョの奇妙な冒険",
     "tier": 2,
     "official": "https://jojo-portal.com/anime/pb-bt/",
@@ -254,6 +268,7 @@
   {
     "slug": "heavens-lost-property",
     "title": "天降之物",
+    "titleEn": "Heaven’s Lost Property",
     "native": "そらのおとしもの",
     "tier": 2,
     "official": "https://kadokawa-animation.jp/lineup/soranootoshimono",
@@ -271,6 +286,7 @@
   {
     "slug": "date-a-live",
     "title": "约会大作战",
+    "titleEn": "Date A Live",
     "native": "デート・ア・ライブ",
     "tier": 2,
     "official": "https://date-a-live-anime.com/1st-2nd/index.html",
@@ -291,6 +307,7 @@
   {
     "slug": "attack-on-titan",
     "title": "进击的巨人",
+    "titleEn": "Attack on Titan",
     "native": "進撃の巨人",
     "tier": 2,
     "official": "https://shingeki.tv/season1/",
@@ -315,6 +332,7 @@
   {
     "slug": "higurashi",
     "title": "寒蝉鸣泣之时",
+    "titleEn": "Higurashi: When They Cry",
     "native": "ひぐらしのなく頃に",
     "tier": 2,
     "official": "https://www.bnfw.sotsu.co.jp/property/details/0032",
@@ -335,6 +353,7 @@
   {
     "slug": "evangelion",
     "title": "新世纪福音战士",
+    "titleEn": "Neon Genesis Evangelion",
     "native": "新世紀エヴァンゲリオン",
     "tier": 2,
     "official": "https://www.eva-info.jp/works/",
@@ -351,6 +370,7 @@
   {
     "slug": "re-zero",
     "title": "Re：从零开始的异世界生活",
+    "titleEn": "Re:ZERO -Starting Life in Another World-",
     "native": "Re:ゼロから始める異世界生活",
     "tier": 2,
     "official": "https://re-zero-anime.jp/tv/",
@@ -373,6 +393,7 @@
   {
     "slug": "k-on",
     "title": "轻音少女",
+    "titleEn": "K-ON!",
     "native": "けいおん！",
     "tier": 2,
     "official": "https://www.tbs.co.jp/anime/k-on/k-on_tv/index-j.html",
@@ -390,6 +411,7 @@
   {
     "slug": "boogiepop",
     "title": "不吉波普不笑",
+    "titleEn": "Boogiepop and Others",
     "native": "ブギーポップは笑わない",
     "tier": 2,
     "official": "https://boogiepop-anime.com/",
@@ -406,6 +428,7 @@
   {
     "slug": "lucky-star",
     "title": "幸运星",
+    "titleEn": "Lucky Star",
     "native": "らき☆すた",
     "tier": 2,
     "official": "https://www.lucky-ch.com/",
@@ -423,6 +446,7 @@
   {
     "slug": "sword-art-online",
     "title": "刀剑神域",
+    "titleEn": "Sword Art Online",
     "native": "ソードアート・オンライン",
     "tier": 2,
     "official": "https://www.swordart-online.net/aincrad/",
@@ -443,6 +467,7 @@
   {
     "slug": "toradora",
     "title": "龙与虎",
+    "titleEn": "Toradora!",
     "native": "とらドラ！",
     "tier": 2,
     "official": "https://king-cr.jp/special/toradora/",
@@ -459,6 +484,7 @@
   {
     "slug": "shinsekai-yori",
     "title": "来自新世界",
+    "titleEn": "From the New World",
     "native": "新世界より",
     "tier": 2,
     "official": "https://a1p.jp/works/shinsekaiyori/",
@@ -475,6 +501,7 @@
   {
     "slug": "oregairu",
     "title": "我的青春恋爱物语果然有问题",
+    "titleEn": "My Teen Romantic Comedy SNAFU",
     "native": "やはり俺の青春ラブコメはまちがっている。",
     "tier": 2,
     "official": "https://www.tbs.co.jp/anime/oregairu/1st/",
@@ -493,6 +520,7 @@
   {
     "slug": "steins-gate",
     "title": "STEINS;GATE",
+    "titleEn": "STEINS;GATE",
     "native": "STEINS;GATE",
     "tier": 2,
     "official": "https://kadokawa-animation.jp/lineup/steinsgate",
@@ -510,6 +538,7 @@
   {
     "slug": "sakamoto",
     "title": "在下坂本，有何贵干？",
+    "titleEn": "Haven’t You Heard? I’m Sakamoto",
     "native": "坂本ですが？",
     "tier": 2,
     "official": "https://www.tbs.co.jp/anime/sakamoto/",
@@ -526,6 +555,7 @@
   {
     "slug": "beyond-the-boundary",
     "title": "境界的彼方",
+    "titleEn": "Beyond the Boundary",
     "native": "境界の彼方",
     "tier": 2,
     "official": "https://tv.anime-kyokai.com/",
@@ -542,6 +572,7 @@
   {
     "slug": "tamako-market",
     "title": "玉子市场",
+    "titleEn": "Tamako Market",
     "native": "たまこまーけっと",
     "tier": 2,
     "official": "https://tamakomarket.com/",
@@ -558,6 +589,7 @@
   {
     "slug": "nichijou",
     "title": "日常",
+    "titleEn": "Nichijou - My Ordinary Life",
     "native": "日常",
     "tier": 2,
     "official": "https://shinonome-lab.com/",
@@ -574,6 +606,7 @@
   {
     "slug": "chunibyo",
     "title": "中二病也要谈恋爱！",
+    "titleEn": "Love, Chunibyo & Other Delusions!",
     "native": "中二病でも恋がしたい！",
     "tier": 2,
     "official": "https://www.anime-chu-2.com/tv/",
@@ -591,6 +624,7 @@
   {
     "slug": "erased",
     "title": "只有我不存在的城市",
+    "titleEn": "ERASED",
     "native": "僕だけがいない街",
     "tier": 2,
     "official": "https://bokumachi-anime.com/",
@@ -607,6 +641,7 @@
   {
     "slug": "angel-beats",
     "title": "Angel Beats!",
+    "titleEn": "Angel Beats!",
     "native": "Angel Beats!",
     "tier": 2,
     "official": "https://www.angelbeats.jp/",
@@ -623,6 +658,7 @@
   {
     "slug": "familiar-of-zero",
     "title": "零之使魔",
+    "titleEn": "The Familiar of Zero",
     "native": "ゼロの使い魔",
     "tier": 2,
     "official": "https://kadokawa-animation.jp/lineup/zerotsuka",
@@ -642,6 +678,7 @@
   {
     "slug": "kanon",
     "title": "Kanon",
+    "titleEn": "Kanon",
     "native": "Kanon",
     "tier": 2,
     "official": "https://www.tbs.co.jp/anime/kanon/",
@@ -659,6 +696,7 @@
   {
     "slug": "little-busters",
     "title": "Little Busters!",
+    "titleEn": "Little Busters!",
     "native": "リトルバスターズ！",
     "tier": 2,
     "official": "https://ssl.jcstaff.co.jp/sakuhin/nenpyo/2012/10_litbus/litbus.htm",
@@ -676,6 +714,7 @@
   {
     "slug": "hotarubi",
     "title": "萤火之森",
+    "titleEn": "Hotarubi no Mori e",
     "native": "蛍火の杜へ",
     "tier": 2,
     "official": "https://www.hotarubi.info/",
@@ -692,6 +731,7 @@
   {
     "slug": "clannad",
     "title": "CLANNAD",
+    "titleEn": "CLANNAD",
     "native": "CLANNAD -クラナド-",
     "tier": 2,
     "official": "https://www.tbs.co.jp/clannad/clannad1/",
@@ -709,6 +749,7 @@
   {
     "slug": "shakugan-no-shana",
     "title": "灼眼的夏娜",
+    "titleEn": "Shakugan no Shana",
     "native": "灼眼のシャナ",
     "tier": 2,
     "official": "https://nbcuni.co.jp/anime/shakugan/",
@@ -727,6 +768,7 @@
   {
     "slug": "no-game-no-life",
     "title": "游戏人生",
+    "titleEn": "No Game No Life",
     "native": "ノーゲーム・ノーライフ",
     "tier": 2,
     "official": "https://ngnl.jp/tv/",
@@ -743,6 +785,7 @@
   {
     "slug": "your-lie-in-april",
     "title": "四月是你的谎言",
+    "titleEn": "Your Lie in April",
     "native": "四月は君の嘘",
     "tier": 2,
     "official": "https://www.kimiuso.jp/",
@@ -759,6 +802,7 @@
   {
     "slug": "girls-last-tour",
     "title": "少女终末旅行",
+    "titleEn": "Girls’ Last Tour",
     "native": "少女終末旅行",
     "tier": 2,
     "official": "https://girls-last-tour.com/",
@@ -775,6 +819,7 @@
   {
     "slug": "hyouka",
     "title": "冰菓",
+    "titleEn": "Hyouka",
     "native": "氷菓",
     "tier": 2,
     "official": "https://kotenbu.com/",
@@ -791,6 +836,7 @@
   {
     "slug": "arknights",
     "title": "明日方舟",
+    "titleEn": "Arknights",
     "native": "アークナイツ【黎明前奏/PRELUDE TO DAWN】",
     "tier": 3,
     "official": "https://arknights-anime.jp/",
@@ -809,6 +855,7 @@
   {
     "slug": "eighty-six",
     "title": "86－不存在的战区－",
+    "titleEn": "86 EIGHTY-SIX",
     "native": "86―エイティシックス―",
     "tier": 3,
     "official": "https://anime-86.com/",
@@ -826,6 +873,7 @@
   {
     "slug": "frieren",
     "title": "葬送的芙莉莲",
+    "titleEn": "Frieren: Beyond Journey's End",
     "native": "葬送のフリーレン",
     "tier": 3,
     "official": "https://frieren-anime.jp/",
@@ -843,6 +891,7 @@
   {
     "slug": "black-butler",
     "title": "黑执事",
+    "titleEn": "Black Butler",
     "native": "黒執事",
     "tier": 3,
     "official": "https://www.kuroshitsuji.tv/1st/",
@@ -863,6 +912,7 @@
   {
     "slug": "vivy",
     "title": "Vivy -Fluorite Eye's Song-",
+    "titleEn": "Vivy -Fluorite Eye's Song-",
     "native": "Vivy -Fluorite Eye's Song-",
     "tier": 3,
     "official": "https://vivy-portal.com/",
@@ -879,6 +929,7 @@
   {
     "slug": "a-lull-in-the-sea",
     "title": "来自风平浪静的明天",
+    "titleEn": "Nagi-Asu: A Lull in the Sea",
     "native": "凪のあすから",
     "tier": 3,
     "official": "https://www.pa-works.jp/works/nagiasu/",
@@ -895,6 +946,7 @@
   {
     "slug": "magical-index",
     "title": "魔法禁书目录",
+    "titleEn": "A Certain Magical Index",
     "native": "とある魔術の禁書目録",
     "tier": 3,
     "official": "https://toaru-project.com/index_1_2/",
@@ -913,6 +965,7 @@
   {
     "slug": "grand-blue",
     "title": "碧蓝之海",
+    "titleEn": "Grand Blue Dreaming",
     "native": "ぐらんぶる",
     "tier": 3,
     "official": "https://grandblue-anime.com/01/",
@@ -931,6 +984,7 @@
   {
     "slug": "dropkick",
     "title": "邪神与厨二病少女",
+    "titleEn": "Dropkick on My Devil!",
     "native": "邪神ちゃんドロップキック",
     "tier": 3,
     "official": "https://jashinchan.com/",
@@ -949,6 +1003,7 @@
   {
     "slug": "tensura",
     "title": "关于我转生变成史莱姆这档事",
+    "titleEn": "That Time I Got Reincarnated as a Slime",
     "native": "転生したらスライムだった件",
     "tier": 3,
     "official": "https://www.ten-sura.com/anime/tensura",
@@ -969,6 +1024,7 @@
   {
     "slug": "jujutsu-kaisen",
     "title": "咒术回战",
+    "titleEn": "JUJUTSU KAISEN",
     "native": "呪術廻戦",
     "tier": 3,
     "official": "https://jujutsukaisen.jp/",
@@ -987,6 +1043,7 @@
   {
     "slug": "orb",
     "title": "地。-关于地球的运动-",
+    "titleEn": "Orb: On the Movements of the Earth",
     "native": "チ。 ―地球の運動について―",
     "tier": 3,
     "official": "https://www.anime-chi.jp/",
@@ -1003,6 +1060,7 @@
   {
     "slug": "lycoris-recoil",
     "title": "莉可丽丝",
+    "titleEn": "Lycoris Recoil",
     "native": "リコリス・リコイル",
     "tier": 3,
     "official": "https://lycoris-recoil.com/",
@@ -1019,6 +1077,7 @@
   {
     "slug": "sound-euphonium",
     "title": "吹响吧！上低音号",
+    "titleEn": "Sound! Euphonium",
     "native": "響け！ユーフォニアム",
     "tier": 3,
     "official": "https://tv.anime-eupho.com/",
@@ -1037,6 +1096,7 @@
   {
     "slug": "dragon-maid",
     "title": "小林家的龙女仆",
+    "titleEn": "Miss Kobayashi's Dragon Maid",
     "native": "小林さんちのメイドラゴン",
     "tier": 3,
     "official": "https://maidragon.jp/1st/",
@@ -1054,6 +1114,7 @@
   {
     "slug": "magirevo",
     "title": "转生公主与天才千金的魔法革命",
+    "titleEn": "The Magical Revolution of the Reincarnated Princess and the Genius Young Lady",
     "native": "転生王女と天才令嬢の魔法革命",
     "tier": 3,
     "official": "https://tenten-kakumei.com/",
@@ -1070,6 +1131,7 @@
   {
     "slug": "demon-slayer",
     "title": "鬼灭之刃",
+    "titleEn": "Demon Slayer: Kimetsu no Yaiba",
     "native": "鬼滅の刃",
     "tier": 3,
     "official": "https://kimetsu.com/anime/risshihen/",
@@ -1091,6 +1153,7 @@
   {
     "slug": "konosuba-explosion",
     "title": "为美好的世界献上爆焰！",
+    "titleEn": "KONOSUBA - An Explosion on This Wonderful World!",
     "native": "この素晴らしい世界に爆焔を！",
     "tier": 3,
     "official": "https://konosuba.com/bakuen/",
@@ -1107,6 +1170,7 @@
   {
     "slug": "tonikawa",
     "title": "总之就是非常可爱",
+    "titleEn": "TONIKAWA: Over the Moon for You",
     "native": "トニカクカワイイ",
     "tier": 3,
     "official": "https://tonikawa.com/",
@@ -1124,6 +1188,7 @@
   {
     "slug": "humanity-has-declined",
     "title": "人类衰退之后",
+    "titleEn": "Humanity Has Declined",
     "native": "人類は衰退しました",
     "tier": 3,
     "official": "https://www.marv.jp/special/jintai/",
@@ -1140,6 +1205,7 @@
   {
     "slug": "wataten",
     "title": "天使降临到我身边",
+    "titleEn": "WATATEN!: an Angel Flew Down to Me",
     "native": "私に天使が舞い降りた！",
     "tier": 3,
     "official": "https://watatentv.com/index_tv.html",
@@ -1156,6 +1222,7 @@
   {
     "slug": "fate-grand-order",
     "title": "Fate/Grand Order",
+    "titleEn": "Fate/Grand Order Absolute Demonic Front: Babylonia",
     "native": "Fate/Grand Order -絶対魔獣戦線バビロニア-",
     "tier": 3,
     "official": "https://anime.fate-go.jp/ep7-tv/",
@@ -1173,6 +1240,7 @@
   {
     "slug": "kaguya-sama",
     "title": "辉夜大小姐想让我告白",
+    "titleEn": "Kaguya-sama: Love is War",
     "native": "かぐや様は告らせたい～天才たちの恋愛頭脳戦～",
     "tier": 3,
     "official": "https://kaguya.love/1st/",
@@ -1193,6 +1261,7 @@
   {
     "slug": "chainsaw-man",
     "title": "链锯人",
+    "titleEn": "Chainsaw Man",
     "native": "チェンソーマン",
     "tier": 3,
     "official": "https://chainsawman.dog/tvseries/",
@@ -1209,6 +1278,7 @@
   {
     "slug": "summer-time-rendering",
     "title": "夏日重现",
+    "titleEn": "Summer Time Rendering",
     "native": "サマータイムレンダ",
     "tier": 3,
     "official": "https://summertime-anime.com/",
@@ -1225,6 +1295,7 @@
   {
     "slug": "witch-from-mercury",
     "title": "机动战士高达：水星的魔女",
+    "titleEn": "Mobile Suit Gundam: The Witch from Mercury",
     "native": "機動戦士ガンダム 水星の魔女",
     "tier": 3,
     "official": "https://gundam-official.com/witch-from-mercury/",
@@ -1242,6 +1313,7 @@
   {
     "slug": "demon-girl",
     "title": "街角魔族",
+    "titleEn": "The Demon Girl Next Door",
     "native": "まちカドまぞく",
     "tier": 3,
     "official": "https://www.tbs.co.jp/anime/machikado/1st/",
@@ -1259,6 +1331,7 @@
   {
     "slug": "gochiusa",
     "title": "请问您今天要来点兔子吗？",
+    "titleEn": "Is the Order a Rabbit?",
     "native": "ご注文はうさぎですか？",
     "tier": 3,
     "official": "https://gochiusa.com/01/",
@@ -1277,6 +1350,7 @@
   {
     "slug": "princess-connect",
     "title": "公主连结 Re:Dive",
+    "titleEn": "Princess Connect! Re: Dive",
     "native": "プリンセスコネクト！Re:Dive",
     "tier": 3,
     "official": "https://anime.priconne-redive.jp/archive/1st/",
@@ -1294,6 +1368,7 @@
   {
     "slug": "ef",
     "title": "ef",
+    "titleEn": "ef",
     "native": "ef - a tale of memories.",
     "tier": 3,
     "official": "https://nbcuni.co.jp/anime/ef-memo/",
@@ -1311,6 +1386,7 @@
   {
     "slug": "bunny-girl-senpai",
     "title": "青春猪头少年不会梦到兔女郎学姐",
+    "titleEn": "Rascal Does Not Dream Series",
     "native": "青春ブタ野郎はバニーガール先輩の夢を見ない",
     "tier": 3,
     "official": "https://ao-buta.com/tv/",
@@ -1328,6 +1404,7 @@
   {
     "slug": "hathaway",
     "title": "机动战士高达：闪光的哈萨维",
+    "titleEn": "Mobile Suit Gundam Hathaway",
     "native": "機動戦士ガンダム 閃光のハサウェイ",
     "tier": 3,
     "official": "https://gundam-hathaway.net",
@@ -1345,6 +1422,7 @@
   {
     "slug": "remake-our-life",
     "title": "我们的重制人生",
+    "titleEn": "Remake Our Life!",
     "native": "ぼくたちのリメイク",
     "tier": 3,
     "official": "https://bokurema.com/",
@@ -1361,6 +1439,7 @@
   {
     "slug": "dungeon-black-company",
     "title": "异世界迷宫黑心企业",
+    "titleEn": "The Dungeon of Black Company",
     "native": "迷宮ブラックカンパニー",
     "tier": 3,
     "official": "https://meikyubc-anime.com/",
@@ -1377,6 +1456,7 @@
   {
     "slug": "planetarian",
     "title": "planetarian",
+    "titleEn": "Planetarian",
     "native": "planetarian～ちいさなほしのゆめ～",
     "tier": 3,
     "official": "https://planetarian-project.com/",
@@ -1393,6 +1473,7 @@
   {
     "slug": "anohana",
     "title": "我们仍未知道那天所看见的花的名字。",
+    "titleEn": "anohana -The Flower We Saw That Day-",
     "native": "あの日見た花の名前を僕達はまだ知らない。",
     "tier": 3,
     "official": "https://www.anohana.jp/tv/",
@@ -1409,6 +1490,7 @@
   {
     "slug": "sakurasou",
     "title": "樱花庄的宠物女孩",
+    "titleEn": "The Pet Girl of Sakurasou",
     "native": "さくら荘のペットな彼女",
     "tier": 3,
     "official": "https://sakurasou.tv/",
@@ -1425,6 +1507,7 @@
   {
     "slug": "food-wars",
     "title": "食戟之灵",
+    "titleEn": "Food Wars! Shokugeki no Soma",
     "native": "食戟のソーマ",
     "tier": 3,
     "official": "https://www.tbs.co.jp/program/mbs_shokugekinosoma.html",
@@ -1446,6 +1529,7 @@
   {
     "slug": "overlord",
     "title": "OVERLORD",
+    "titleEn": "Overlord",
     "native": "オーバーロード",
     "tier": 3,
     "official": "https://overlord-anime.com/_season1/",
@@ -1465,6 +1549,7 @@
   {
     "slug": "just-because",
     "title": "Just Because!",
+    "titleEn": "Just Because!",
     "native": "Just Because!",
     "tier": 3,
     "official": "https://justbecause.jp/",
@@ -1481,6 +1566,7 @@
   {
     "slug": "umaru",
     "title": "干物妹！小埋",
+    "titleEn": "Himouto! Umaru-chan",
     "native": "干物妹! うまるちゃん",
     "tier": 3,
     "official": "https://umaru-ani.me/1st/",
@@ -1498,6 +1584,7 @@
   {
     "slug": "tsuki-ga-kirei",
     "title": "月色真美",
+    "titleEn": "Tsukigakirei",
     "native": "月がきれい",
     "tier": 3,
     "official": "https://tsukigakirei.jp/",
@@ -1514,6 +1601,7 @@
   {
     "slug": "quintuplets",
     "title": "五等分的新娘",
+    "titleEn": "The Quintessential Quintuplets",
     "native": "五等分の花嫁",
     "tier": 3,
     "official": "https://www.tbs.co.jp/anime/5hanayome/1st/",
@@ -1531,6 +1619,7 @@
   {
     "slug": "relife",
     "title": "ReLIFE",
+    "titleEn": "ReLIFE",
     "native": "ReLIFE",
     "tier": 3,
     "official": "https://relife-anime.com/",
@@ -1549,6 +1638,7 @@
   {
     "slug": "talentless-nana",
     "title": "无能力者娜娜",
+    "titleEn": "Talentless Nana",
     "native": "無能なナナ",
     "tier": 3,
     "official": "https://munounanana.com/",
@@ -1565,6 +1655,7 @@
   {
     "slug": "elaina",
     "title": "魔女之旅",
+    "titleEn": "Wandering Witch: The Journey of Elaina",
     "native": "魔女の旅々",
     "tier": 3,
     "official": "https://majotabi.jp/",
@@ -1581,6 +1672,7 @@
   {
     "slug": "hanasaku-iroha",
     "title": "花开伊吕波",
+    "titleEn": "Hanasaku Iroha ~Blossoms For Tomorrow~",
     "native": "花咲くいろは",
     "tier": 3,
     "official": "https://www.pa-works.jp/works/hanairo/",
@@ -1597,6 +1689,7 @@
   {
     "slug": "akashic-records",
     "title": "不正经的魔术讲师与禁忌教典",
+    "titleEn": "Akashic Records of Bastard Magic Instructor",
     "native": "ロクでなし魔術講師と禁忌教典",
     "tier": 3,
     "official": "https://rokuaka.jp/",
@@ -1613,6 +1706,7 @@
   {
     "slug": "rewrite",
     "title": "Rewrite",
+    "titleEn": "Rewrite",
     "native": "Rewrite",
     "tier": 3,
     "official": "https://www.rewrite-anime.tv/",
@@ -1630,6 +1724,7 @@
   {
     "slug": "charlotte",
     "title": "Charlotte",
+    "titleEn": "Charlotte",
     "native": "Charlotte",
     "tier": 3,
     "official": "https://charlotte-anime.jp/",
@@ -1646,6 +1741,7 @@
   {
     "slug": "accel-world",
     "title": "加速世界",
+    "titleEn": "Accel World",
     "native": "アクセル・ワールド",
     "tier": 3,
     "official": "https://www.accel-world.net/",
@@ -1662,6 +1758,7 @@
   {
     "slug": "amagi",
     "title": "甘城光辉游乐园",
+    "titleEn": "Amagi Brilliant Park",
     "native": "甘城ブリリアントパーク",
     "tier": 3,
     "official": "https://www.tbs.co.jp/anime/amaburi/",
@@ -1678,6 +1775,7 @@
   {
     "slug": "id-invaded",
     "title": "ID:INVADED",
+    "titleEn": "ID: INVADED",
     "native": "ID:INVADED イド：インヴェイデッド",
     "tier": 3,
     "official": "https://id-invaded-anime.com/",
@@ -1694,6 +1792,7 @@
   {
     "slug": "classroom-of-the-elite",
     "title": "欢迎来到实力至上主义的教室",
+    "titleEn": "Classroom of the Elite",
     "native": "ようこそ実力至上主義の教室へ",
     "tier": 3,
     "official": "https://you-zitsu.com/1st/",
@@ -1713,6 +1812,7 @@
   {
     "slug": "grimgar",
     "title": "灰与幻想的格林姆迦尔",
+    "titleEn": "Grimgar, Ashes and Illusions",
     "native": "灰と幻想のグリムガル",
     "tier": 3,
     "official": "https://grimgar.com/",
@@ -1729,6 +1829,7 @@
   {
     "slug": "three-body",
     "title": "我的三体",
+    "titleEn": "My Three-Body",
     "native": "我的三体之章北海传",
     "tier": 3,
     "official": "https://www.bilibili.com/bangumi/play/ss28770",
@@ -1741,12 +1842,13 @@
     "format": "web",
     "note": ["The Legend of Zhang Beihai. The two sources list different writers, shown separately below.", "收录《章北海传》。哔哩哔哩与 Bangumi 的编剧署名不同，以下按来源分列。"],
     "runs": [
-      {"year": 2020, "episodes": 9, "season": 1, "source": 246001, "label": "章北海传", "staffPage": "https://www.bilibili.com/bangumi/media/md28223066", "credits": {"producer": ["神游八方"], "original": ["刘慈欣"], "director": ["神游八方"], "writing": ["Dr.Baa", "神游八方"], "music": ["moonik蛛蛛"], "studio": ["我的三体制作组"], "otherScript": ["losia", "冰魂"], "executiveDirector": ["空青"], "storyboard": ["许雷", "鞠远浩", "空青"], "design": ["凯歌", "本图斯", "阿雪梨姆"], "voiceDirection": ["森中人"], "editing": ["空青", "神游"]}}
+      {"year": 2020, "episodes": 9, "season": 1, "source": 246001, "label": "The Legend of Zhang Beihai", "labelZh": "章北海传", "staffPage": "https://www.bilibili.com/bangumi/media/md28223066", "credits": {"producer": ["神游八方"], "original": ["刘慈欣"], "director": ["神游八方"], "writing": ["Dr.Baa", "神游八方"], "music": ["moonik蛛蛛"], "studio": ["我的三体制作组"], "otherScript": ["losia", "冰魂"], "executiveDirector": ["空青"], "storyboard": ["许雷", "鞠远浩", "空青"], "design": ["凯歌", "本图斯", "阿雪梨姆"], "voiceDirection": ["森中人"], "editing": ["空青", "神游"]}}
     ]
   },
   {
     "slug": "further-than-the-universe",
     "title": "比宇宙更远的地方",
+    "titleEn": "A Place Further Than the Universe",
     "native": "宇宙よりも遠い場所",
     "tier": 3,
     "official": "https://yorimoi.com/",
@@ -1763,6 +1865,7 @@
   {
     "slug": "henneko",
     "title": "变态王子与不笑猫",
+    "titleEn": "The Hentai Prince & the Stony Cat",
     "native": "変態王子と笑わない猫。",
     "tier": 3,
     "official": "https://ssl.jcstaff.co.jp/sakuhin/nenpyo/2013/04_henneko/henneko.htm",
@@ -1779,6 +1882,7 @@
   {
     "slug": "koizumi",
     "title": "爱吃拉面的小泉同学",
+    "titleEn": "Ms. Koizumi Loves Ramen Noodles",
     "native": "ラーメン大好き小泉さん",
     "tier": 3,
     "official": "https://www.gokumi.co.jp/portfolio/koizumisan",
@@ -1795,6 +1899,7 @@
   {
     "slug": "violet-evergarden",
     "title": "紫罗兰永恒花园",
+    "titleEn": "Violet Evergarden",
     "native": "ヴァイオレット・エヴァーガーデン",
     "tier": 3,
     "official": "https://tv.violet-evergarden.jp/",
@@ -1811,6 +1916,7 @@
   {
     "slug": "oreshura",
     "title": "我女友与青梅竹马的惨烈修罗场",
+    "titleEn": "Oreshura",
     "native": "俺の彼女と幼なじみが修羅場すぎる",
     "tier": 3,
     "official": "https://www.oreshura.net/",
@@ -1827,6 +1933,7 @@
   {
     "slug": "spice-and-wolf",
     "title": "狼与香辛料",
+    "titleEn": "Spice and Wolf",
     "native": "狼と香辛料",
     "tier": 3,
     "official": "https://spicy-wolf.com/1st/top.html",
@@ -1845,6 +1952,7 @@
   {
     "slug": "land-of-the-lustrous",
     "title": "宝石之国",
+    "titleEn": "Land of the Lustrous",
     "native": "宝石の国",
     "tier": 3,
     "official": "https://www.mbs.jp/land-of-the-lustrous/",
@@ -1861,6 +1969,7 @@
   {
     "slug": "campfire-cooking",
     "title": "拥有超常技能的异世界流浪美食家",
+    "titleEn": "Campfire Cooking in Another World with My Absurd Skill",
     "native": "とんでもスキルで異世界放浪メシ",
     "tier": 4,
     "official": "https://tondemoskill-anime.com/season1/",
@@ -1878,6 +1987,7 @@
   {
     "slug": "to-your-eternity",
     "title": "致不灭的你",
+    "titleEn": "To Your Eternity",
     "native": "不滅のあなたへ",
     "tier": 4,
     "official": "https://www.anime-fumetsunoanatae.com/1st/",
@@ -1896,6 +2006,7 @@
   {
     "slug": "spy-family",
     "title": "SPY×FAMILY",
+    "titleEn": "SPY x FAMILY",
     "native": "SPY×FAMILY",
     "tier": 4,
     "official": "https://spy-family.net/",
@@ -1915,6 +2026,7 @@
   {
     "slug": "summer-pockets",
     "title": "Summer Pockets",
+    "titleEn": "Summer Pockets",
     "native": "Summer Pockets",
     "tier": 4,
     "official": "https://summerpockets-anime.jp/",
@@ -1931,6 +2043,7 @@
   {
     "slug": "shield-hero",
     "title": "盾之勇者成名录",
+    "titleEn": "The Rising of the Shield Hero",
     "native": "盾の勇者の成り上がり",
     "tier": 4,
     "official": "https://shieldhero-anime.jp/1st/",
@@ -1950,6 +2063,7 @@
   {
     "slug": "our-last-crusade",
     "title": "你与我最后的战场，亦或是世界起始的圣战",
+    "titleEn": "Our Last Crusade or the Rise of a New World",
     "native": "キミと僕の最後の戦場、あるいは世界が始まる聖戦",
     "tier": 4,
     "official": "https://kimisentv.com/",
@@ -1967,6 +2081,7 @@
   {
     "slug": "fate-strange-fake",
     "title": "Fate/strange Fake",
+    "titleEn": "Fate/strange Fake",
     "native": "Fate/strange Fake -Whispers of Dawn-",
     "tier": 4,
     "official": "https://fate-strange-fake.com/",
@@ -1985,6 +2100,7 @@
   {
     "slug": "finest-assassin",
     "title": "世界顶尖的暗杀者，转生为异世界贵族",
+    "titleEn": "The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat",
     "native": "世界最高の暗殺者、異世界貴族に転生する",
     "tier": 4,
     "official": "https://ansatsu-kizoku.jp/",
@@ -2001,6 +2117,7 @@
   {
     "slug": "banished",
     "title": "我被逐出队伍后过上慢生活",
+    "titleEn": "Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside",
     "native": "真の仲間じゃないと勇者のパーティーを追い出されたので、辺境でスローライフすることにしました",
     "tier": 4,
     "official": "https://shinnonakama.com/",
@@ -2018,6 +2135,7 @@
   {
     "slug": "onimai",
     "title": "不当哥哥了！",
+    "titleEn": "ONIMAI: I'm Now Your Sister!",
     "native": "お兄ちゃんはおしまい！",
     "tier": 4,
     "official": "https://onimai.jp/",
@@ -2034,6 +2152,7 @@
   {
     "slug": "eminence-in-shadow",
     "title": "我想成为影之强者！",
+    "titleEn": "The Eminence in Shadow",
     "native": "陰の実力者になりたくて！",
     "tier": 4,
     "official": "https://shadow-garden.jp/1st/",
@@ -2051,6 +2170,7 @@
   {
     "slug": "in-spectre",
     "title": "虚构推理",
+    "titleEn": "In/Spectre",
     "native": "虚構推理",
     "tier": 4,
     "official": "https://kyokousuiri.jp/season1/",
@@ -2068,6 +2188,7 @@
   {
     "slug": "greatest-demon-lord",
     "title": "史上最强大魔王转生为村民A",
+    "titleEn": "The Greatest Demon Lord Is Reborn as a Typical Nobody",
     "native": "史上最強の大魔王、村人Aに転生する",
     "tier": 4,
     "official": "https://murabito-a-anime.com/",
@@ -2084,6 +2205,7 @@
   {
     "slug": "science-fell-in-love",
     "title": "理科生坠入情网，故尝试证明。",
+    "titleEn": "Science Fell in Love, So I Tried to Prove It",
     "native": "理系が恋に落ちたので証明してみた。",
     "tier": 4,
     "official": "https://rikekoi.com/",
@@ -2101,6 +2223,7 @@
   {
     "slug": "misfit",
     "title": "魔王学院的不适任者",
+    "titleEn": "The Misfit of Demon King Academy",
     "native": "魔王学院の不適合者 ～史上最強の魔王の始祖、転生して子孫たちの学校へ通う～",
     "tier": 4,
     "official": "https://maohgakuin.com/1st/",
@@ -2119,6 +2242,7 @@
   {
     "slug": "ranking-of-kings",
     "title": "国王排名",
+    "titleEn": "Ranking of Kings",
     "native": "王様ランキング",
     "tier": 4,
     "official": "https://osama-ranking.com/",
@@ -2137,6 +2261,7 @@
   {
     "slug": "villainess",
     "title": "转生成为了只有乙女游戏破灭结局的邪恶大小姐",
+    "titleEn": "My Next Life as a Villainess: All Routes Lead to Doom!",
     "native": "乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…",
     "tier": 4,
     "official": "https://hamehura-anime.com/1st/",
@@ -2154,6 +2279,7 @@
   {
     "slug": "yuki-yuna",
     "title": "结城友奈是勇者",
+    "titleEn": "Yuki Yuna is a Hero",
     "native": "結城友奈は勇者である",
     "tier": 4,
     "official": "https://yuyuyu.tv/season1/",
@@ -2172,6 +2298,7 @@
   {
     "slug": "aquatope",
     "title": "白沙的水族馆",
+    "titleEn": "The aquatope on white sand",
     "native": "白い砂のアクアトープ",
     "tier": 4,
     "official": "https://aquatope-anime.com/",
@@ -2188,6 +2315,7 @@
   {
     "slug": "the-day-i-became-a-god",
     "title": "成神之日",
+    "titleEn": "The Day I Became a God",
     "native": "神様になった日",
     "tier": 4,
     "official": "https://kamisama-day.jp/",
@@ -2204,6 +2332,7 @@
   {
     "slug": "carnival-phantasm",
     "title": "幻想嘉年华",
+    "titleEn": "Carnival Phantasm",
     "native": "カーニバル・ファンタズム",
     "tier": 4,
     "official": "https://www.typemoon.com/products/cp/",
@@ -2220,6 +2349,7 @@
   {
     "slug": "cautious-hero",
     "title": "这个勇者明明超强却过分慎重",
+    "titleEn": "Cautious Hero: The Hero is Overpowered but Overly Cautious",
     "native": "慎重勇者 ～この勇者が俺TUEEEくせに慎重すぎる～",
     "tier": 4,
     "official": "https://shincho-yusha.jp/",
@@ -2236,6 +2366,7 @@
   {
     "slug": "blend-s",
     "title": "属性咖啡厅",
+    "titleEn": "Blend-S",
     "native": "ブレンド・S",
     "tier": 4,
     "official": "https://blend-s.jp/",
@@ -2252,6 +2383,7 @@
   {
     "slug": "nyaruko",
     "title": "潜行吧！奈亚子",
+    "titleEn": "Nyaruko: Crawling with Love!",
     "native": "這いよれ! ニャル子さん",
     "tier": 4,
     "official": "https://www.tv-tokyo.co.jp/anime/nyaruko/index2.html",
@@ -2269,6 +2401,7 @@
   {
     "slug": "gabriel-dropout",
     "title": "珈百璃的堕落",
+    "titleEn": "Gabriel DropOut",
     "native": "ガヴリールドロップアウト",
     "tier": 4,
     "official": "https://gabdro.com/",
@@ -2285,6 +2418,7 @@
   {
     "slug": "iron-blooded-orphans",
     "title": "机动战士高达：铁血的奥尔芬斯",
+    "titleEn": "Mobile Suit Gundam: Iron-Blooded Orphans",
     "native": "機動戦士ガンダム 鉄血のオルフェンズ",
     "tier": 4,
     "official": "https://www.g-tekketsu.com/1st/",
@@ -2302,6 +2436,7 @@
   {
     "slug": "gamers",
     "title": "电玩咖！",
+    "titleEn": "GAMERS!",
     "native": "ゲーマーズ!",
     "tier": 4,
     "official": "https://www.gamers-anime.com/",
@@ -2318,6 +2453,7 @@
   {
     "slug": "aho-girl",
     "title": "笨女孩",
+    "titleEn": "AHO-GIRL",
     "native": "アホガール",
     "tier": 4,
     "official": "https://klockworx.com/movies/7618/",
@@ -2334,6 +2470,7 @@
   {
     "slug": "recreators",
     "title": "Re:CREATORS",
+    "titleEn": "Re:CREATORS",
     "native": "Re:CREATORS",
     "tier": 4,
     "official": "https://recreators.tv/",
@@ -2350,6 +2487,7 @@
   {
     "slug": "eromanga-sensei",
     "title": "埃罗芒阿老师",
+    "titleEn": "Eromanga Sensei",
     "native": "エロマンガ先生",
     "tier": 4,
     "official": "https://eromanga-sensei.com/",
@@ -2366,6 +2504,7 @@
   {
     "slug": "vampire",
     "title": "邻家索菲",
+    "titleEn": "Ms. Vampire Who Lives in My Neighborhood",
     "native": "となりの吸血鬼さん",
     "tier": 4,
     "official": "https://kyuketsukisan-anime.com/",
@@ -2382,6 +2521,7 @@
   {
     "slug": "ryuo",
     "title": "龙王的工作！",
+    "titleEn": "The Ryuo's Work is Never Done!",
     "native": "りゅうおうのおしごと！",
     "tier": 4,
     "official": "https://www.ryuoh-anime.com/",
@@ -2398,6 +2538,7 @@
   {
     "slug": "arifureta",
     "title": "平凡职业造就世界最强",
+    "titleEn": "Arifureta: From Commonplace to World's Strongest",
     "native": "ありふれた職業で世界最強",
     "tier": 4,
     "official": "https://arifureta.com/",
