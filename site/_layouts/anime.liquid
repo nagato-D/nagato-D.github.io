@@ -13,7 +13,11 @@
   </head>
   {% assign zh = false %}
   {% if page.lang == 'zh-cn' %}{% assign zh = true %}{% endif %}
-  {% assign tiers = "The Four Classics|Masterpiece|Excellent|Good" | split: "|" %}
+  {% if zh %}
+    {% assign tiers = "四大名作|杰作|佳作|良作" | split: "|" %}
+  {% else %}
+    {% assign tiers = "The Four Classics|Masterpiece|Excellent|Good" | split: "|" %}
+  {% endif %}
   {% assign anchors = "all-time|masterpiece|excellent|good" | split: "|" %}
   {% assign total = site.data.anime | size %}
   <body data-base="{{ base }}">
@@ -46,7 +50,7 @@
             <summary aria-label="{% if zh %}打开导航{% else %}Navigation{% endif %}"><svg aria-hidden="true"><use href="#i-menu"/></svg><svg aria-hidden="true"><use href="#i-close"/></svg></summary>
             <nav id="navbar" aria-label="{% if zh %}导航{% else %}Navigation{% endif %}">
               <div class="jump-menu">
-                {% for t in tiers %}<a href="#{{ anchors[forloop.index0] }}" lang="en">{{ t }}<svg aria-hidden="true"><use href="#i-out"/></svg></a>{% endfor %}
+                {% for t in tiers %}<a href="#{{ anchors[forloop.index0] }}">{{ t }}<svg aria-hidden="true"><use href="#i-out"/></svg></a>{% endfor %}
               </div>
               <button class="people-link js-only" aria-haspopup="dialog">{% if zh %}主创索引{% else %}Creator index{% endif %}<svg aria-hidden="true"><use href="#i-next"/></svg></button>
               <div class="site-menu">{% for item in site.data.navigation[page.lang] %}<a href="{{ item.path | relative_url }}" {% if item.key == 'anime' %}aria-current="page"{% endif %}>{{ item.title }}</a>{% endfor %}</div>
@@ -69,11 +73,11 @@
                   <path d="M38 30a15 15 0 1 1 30 0" fill="currentColor" stroke="none"/>
                   <path d="M8 30h90M23 34h60M43 38h20M53 1v9M45.6 4.3l2.1 6.3M38 5l5 8M32 11l5.7 5M27 15l7.9 5M26 23l6 1.7M60.4 4.3l-2.1 6.3M68 5l-5 8M74 11l-5.7 5M79 15l-7.9 5M80 23l-6 1.7"/>
                 </svg>
-                <h2 id="title-{{ slug }}" lang="en">{{ tier | replace: 'Classics', '<em>Classics</em>' }}</h2>
+                <h2 id="title-{{ slug }}">{{ tier | replace: 'Classics', '<em>Classics</em>' }}</h2>
               </div>
             {% else %}
               <div class="chapter-title">
-                <h2 id="title-{{ slug }}" lang="en">{{ tier }}<sup>{{ works.size }}</sup></h2>
+                <h2 id="title-{{ slug }}">{{ tier }}<sup>{{ works.size }}</sup></h2>
                 <div class="controls js-only">
                   <button class="view-all" aria-expanded="false" aria-controls="rail-{{ slug }}">
                     <svg aria-hidden="true"><use href="#i-grid"/></svg><span>{% if zh %}查看全部{% else %}View all{% endif %}</span>
@@ -127,7 +131,7 @@
       <div class="dialog-inner">
         <div class="dialog-head">
           <button class="return" hidden><svg aria-hidden="true"><use href="#i-next"/></svg><span></span></button>
-          <span class="current-tier" lang="en"></span>
+          <span class="current-tier"></span>
           <div class="dialog-actions">
             <a class="language-switch" href="{{ page.translation_url | relative_url }}" lang="{% if zh %}en{% else %}zh-CN{% endif %}">{% if zh %}EN{% else %}中文{% endif %}</a>
             <button class="previous-work" aria-label="{% if zh %}上一部{% else %}Previous title{% endif %}"><svg aria-hidden="true"><use href="#i-next"/></svg></button>

@@ -202,7 +202,6 @@ class Audit:
         data = self.source / "site/_data"
         works = json.loads((data / "anime.json").read_text(encoding="utf-8"))
         aliases = json.loads((data / "anime_aliases.json").read_text(encoding="utf-8"))
-        tiers = ["The Four Classics", "Masterpiece", "Excellent", "Good"]
         slugs, names, releases = set(), set(), set()
         identities = {}
         for work in works:
@@ -299,9 +298,12 @@ class Audit:
                 self.error("anime_missing_page", page=page)
                 continue
             soup = self.soup(page)
-            heading = soup.select_one(".opening h2")
-            if not heading or heading.get_text().strip() != tiers[0]:
-                self.error("anime_opening", page=page)
+            tiers = (["四大名作", "杰作", "佳作", "良作"] if prefix
+                     else ["The Four Classics", "Masterpiece", "Excellent", "Good"])
+            headings = [re.sub(r"\d+$", "", h.get_text().strip()) for h in soup.select(".chapter-title h2")]
+            menu = [a.get_text(strip=True) for a in soup.select(".jump-menu a")]
+            if headings != tiers or menu != tiers:
+                self.error("anime_tier_labels", page=page, headings=headings, menu=menu)
             if soup.select_one(".ambient"):
                 self.error("anime_sunlight_button", page=page)
             catalog = soup.select_one("#catalog")
